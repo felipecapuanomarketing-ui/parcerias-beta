@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="pt-BR" data-vista="app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Incorporadora] Parcerias</title>
+<!-- GERADO a partir de parcerias.html (vista: app). Não edite aqui. -->
+<meta name="theme-color" content="#0B0B0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parcerias">
+<link rel="icon" href="icones/icone-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* CARA "BRASA" (ADR-004, 26/11/2026): versão arrojada, fora da identidade de 24/11 por decisão do administrador.
+   Tinta #0B0B0D, papel #F4F1EC e brasa #FF5A1F; títulos em Bricolage Grotesque (peso alto, espaçamento fechado), texto em Manrope.
+   O logotipo continua sendo o arquivo oficial (vetor), só muda a cor de fundo onde ele aparece.
+   As variáveis --brasa* eram --brasa* (mesmo papel: a cor de ação). Botão brasa leva texto tinta (contraste 6,9:1).
+   Celular primeiro: as regras base são do celular; `html:not(.m)` acrescenta o leiaute de mesa. */
+:root{--bg:#F4F1EC;--bg2:#ECE7E0;--card:#FFFFFF;--card2:#FAF8F5;--card3:#ECE7E0;--line:rgba(11,11,13,.09);--line2:rgba(11,11,13,.20);
+  --text:#0B0B0D;--muted:#55524F;--dim:#8C8782;--brasa:#FF5A1F;--brasa2:#C2410C;--brasa-bg:#FFE7DC;--acento:#C2410C;--acento-bg:#FFE7DC;--tinta:#0B0B0D;
+  --ok:#1F7A4D;--warn:#A35A00;--bad:#B4231F;--ok-bg:#DDF2E6;--warn-bg:#FBEBD3;--bad-bg:#FBE0DE;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Manrope','Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',Consolas,monospace;
+  --r:20px;--sombra:0 18px 40px rgba(11,11,13,.10);--nav:68px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0D;--bg2:#121214;--card:#151517;--card2:#1C1C1F;--card3:#26262A;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.22);
+  --text:#FFFFFF;--muted:#AAA6A1;--dim:#6F6C69;--brasa:#FF5A1F;--brasa2:#FF8A5B;--brasa-bg:rgba(255,90,31,.15);--acento:#FF8A5B;--acento-bg:rgba(255,90,31,.15);
+  --ok:#4FD18B;--warn:#F2B347;--bad:#FF6B63;--ok-bg:rgba(79,209,139,.14);--warn-bg:rgba(242,179,71,.14);--bad-bg:rgba(255,107,99,.14);--sombra:0 18px 40px rgba(0,0,0,.55);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0D;--bg2:#121214;--card:#151517;--card2:#1C1C1F;--card3:#26262A;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.22);
+  --text:#FFFFFF;--muted:#AAA6A1;--dim:#6F6C69;--brasa:#FF5A1F;--brasa2:#FF8A5B;--brasa-bg:rgba(255,90,31,.15);--acento:#FF8A5B;--acento-bg:rgba(255,90,31,.15);
+  --ok:#4FD18B;--warn:#F2B347;--bad:#FF6B63;--ok-bg:rgba(79,209,139,.14);--warn-bg:rgba(242,179,71,.14);--bad-bg:rgba(255,107,99,.14);--sombra:0 18px 40px rgba(0,0,0,.55);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em;text-wrap:balance}a{color:var(--acento)}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brasa2)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.sub{font-size:12.5px;color:var(--muted)}
+/* marca: espaço reservado "[ LOGO INCORPORADORA ]" até chegar o arquivo da marca */
+.marca{display:inline-flex;align-items:center;color:var(--text);text-decoration:none;line-height:1;flex:none}
+.marca svg{display:block;height:36px;width:auto;fill:currentColor}
+.marca.escura{color:#FFFFFF}
+.marca.grande svg{height:80px}.m .marca.grande svg{height:60px}.m .acesso .pitch .marca{margin-bottom:8px}
+/* topo */
+.topo{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topo .lin{display:flex;align-items:center;gap:10px;height:56px}
+.topo .titulo{font-family:var(--display);font-weight:400;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo .mesa{display:none;align-items:center;gap:10px;margin-left:auto}html:not(.m) .topo .mesa{display:flex}
+.seg{display:inline-flex;background:var(--card3);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-weight:500;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icone{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--text);display:grid;place-items:center;padding:0;flex:none}.icone svg{width:18px;height:18px}
+select,input[type=text],input[type=search],input[type=email],input[type=tel],input[type=password],input[type=date],input[type=number],textarea{
+  background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-width:0;width:100%;color:var(--text);font-size:16px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:14px;padding-right:32px}
+html:not(.m) select,html:not(.m) input,html:not(.m) textarea{font-size:14px;padding:8px 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:11px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-weight:500;white-space:nowrap;line-height:1.2;text-decoration:none}
+.btn:hover{border-color:var(--brasa2)}.btn.primario{background:var(--text);color:var(--bg);border-color:var(--text)}.btn.bronze{background:var(--brasa);color:var(--tinta);border-color:var(--brasa)}
+.btn.perigo{color:var(--bad)}.btn.mini{min-height:34px;padding:5px 11px;font-size:13px;border-radius:9px}.btn.larga{width:100%}.btn[disabled]{opacity:.5;cursor:not-allowed}.btn svg{width:16px;height:16px;flex:none}
+html:not(.m) .btn{min-height:38px;padding:7px 13px;font-size:14px}
+.faixa{background:var(--brasa-bg);color:var(--text);font-size:12px;padding:6px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.faixa b{color:var(--brasa2)}.faixa button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:12px;padding:4px}
+.faixa .curto{display:none}.m .faixa .longo{display:none}.m .faixa .curto{display:inline}
+/* conteúdo */
+.pag{padding-block:14px calc(var(--nav) + 24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1480px;margin:0 auto}
+html:not(.m) .pag{padding-bottom:48px}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cab h1{font-family:var(--display);font-weight:400;font-size:24px}.cab p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+html:not(.m) .kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;min-width:0}
+.kpi .rot{font-size:11.5px;color:var(--muted)}.kpi .val{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11.5px;color:var(--dim);margin-top:3px}.kpi.alerta .val{color:var(--warn)}.kpi.acento .val{color:var(--acento)}
+/* "hoje": o que pede ação, como atalho para o filtro certo */
+.hoje{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.hoje:empty{display:none}
+.hoje button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:13px;color:var(--text)}
+.hoje button b{font-variant-numeric:tabular-nums}.hoje button.alerta{border-color:var(--warn);background:var(--warn-bg)}.hoje button.azul{border-color:var(--acento);background:var(--acento-bg)}
+.hoje button::after{content:"→";color:var(--muted)}
+.abas{display:none;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+html:not(.m) .abas{display:flex}
+.abas button{border:0;background:none;padding:10px 14px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.abas button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--brasa2)}
+.abas .cont,.bnav .cont{font-family:var(--mono);font-size:10.5px;background:var(--card3);border-radius:999px;padding:1px 6px;margin-left:5px;color:var(--muted)}
+/* navegação inferior (celular) */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+html:not(.m) .bnav{display:none}
+.bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;font-size:10.5px;color:var(--muted);min-height:var(--nav)}
+.bnav button svg{width:22px;height:22px}.bnav button[aria-current="true"]{color:var(--text)}.bnav button[aria-current="true"] svg{color:var(--brasa2)}
+/* filtros */
+.filtros{display:grid;grid-template-columns:1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+html:not(.m) .filtros{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.campo{display:flex;flex-direction:column;gap:4px;min-width:0}.campo label{font-size:11.5px;color:var(--muted);font-weight:500}
+.campo.larga{grid-column:1/-1}.linha2{display:flex;gap:8px}.linha2>*{flex:1}
+.m .filtros-mesa{display:none}
+.barra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.barra .total{font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}.barra .total small{font-weight:400;color:var(--muted)}
+.barra .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.lote{display:none;align-items:center;gap:6px;flex-wrap:wrap;background:var(--brasa-bg);border:1px solid var(--brasa);border-radius:10px;padding:6px 10px;font-size:13px;width:100%}.lote.on{display:flex}
+.m .lote{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 10px + env(safe-area-inset-bottom,0px));z-index:55;box-shadow:var(--sombra);background:var(--card)}
+/* tabela (mesa) e cartões (celular) */
+.tabela-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+.m .tabela-wrap{display:none}
+table{border-collapse:collapse;width:100%;min-width:1240px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13.5px}
+th{font-size:11px;color:var(--muted);font-weight:600;background:var(--card2);position:sticky;top:0;white-space:nowrap;letter-spacing:.02em}
+tbody tr:hover{background:var(--card2)}tbody tr.sel{background:var(--brasa-bg)}td.c,th.c{text-align:center}
+.cartoes{display:none;flex-direction:column;gap:8px}.m .cartoes{display:flex}
+.cartao-p{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:start}
+.cartao-p.sel{border-color:var(--brasa);background:var(--brasa-bg)}
+.cartao-p .corpo{min-width:0}.cartao-p .nome{font-weight:600;font-size:15px}.cartao-p .l{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px}
+.cartao-p .sel-cx{width:22px;height:22px;margin-top:4px}
+.foto{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--tinta);background:var(--brasa);flex:none}
+.foto.sem{background:var(--card3);color:var(--muted)}.foto.g{width:46px;height:46px;font-size:15px}
+.idlink{font-family:var(--mono);font-size:12.5px;color:var(--acento);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
+.nome{font-weight:600}.tel{display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-size:12.5px;text-decoration:none;font-variant-numeric:tabular-nums}.tel svg{width:12px;height:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;border:0;background:var(--card3);color:var(--muted)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ativo{background:var(--ok-bg);color:var(--ok)}.chip.inativo{background:var(--card3);color:var(--muted)}.chip.pendente{background:var(--warn-bg);color:var(--warn)}.chip.bloqueado{background:var(--bad-bg);color:var(--bad)}
+.etapa{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.semger{color:var(--warn);font-weight:600}.semcad{color:var(--dim)}
+.pagin{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px}.pagin .bts{display:flex;gap:6px}
+.vazio{padding:40px;text-align:center;color:var(--muted)}
+/* folhas (ficha, modais): no celular ocupam a tela; na mesa viram gaveta/modal */
+.veu{position:fixed;inset:0;background:rgba(11,11,13,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .15s}.veu.on{opacity:1;pointer-events:auto}
+.folha{position:fixed;inset:0;background:var(--card);z-index:90;transform:translateY(100%);transition:transform .22s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.folha.on{transform:none}
+html:not(.m) .folha{top:0;right:0;bottom:0;left:auto;width:min(620px,100%);border-left:1px solid var(--line);transform:translateX(100%)}
+html:not(.m) .folha.on{transform:none}   /* precisa vencer a regra acima (mesma força); sem isto a gaveta abria fora da tela na mesa */
+.folha header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.folha header h2{font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folha .corpo{overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;flex:1}
+.folha .acoes{display:flex;gap:8px;flex-wrap:wrap}.folha footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+.grade .campo .rot{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.grade .campo .v{font-weight:500;overflow-wrap:anywhere}.grade .campo .v.falta{color:var(--dim);font-weight:400}
+.secao h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:600}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hist li{display:grid;grid-template-columns:1fr;gap:2px;font-size:13px;padding:8px 10px;background:var(--card2);border-radius:8px}html:not(.m) .hist li{grid-template-columns:128px 1fr;gap:10px}
+.hist .q{color:var(--muted);font-family:var(--mono);font-size:11px}
+.obs{display:flex;flex-direction:column;gap:8px}.obs .item{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}.obs .item .q{color:var(--muted);font-size:11.5px;margin-top:4px}.obs textarea{min-height:64px;resize:vertical}
+.form{display:grid;grid-template-columns:1fr;gap:10px}html:not(.m) .form{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 12px}
+.erro{color:var(--bad);font-size:12.5px;min-height:1em}
+.dup{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.dup .motivo{font-size:12.5px;color:var(--warn);font-weight:600}.dup .linha{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.lista{display:grid;grid-template-columns:1fr;gap:10px}html:not(.m) .lista{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}.cartao h3{font-size:15px;font-weight:600}
+.cartao .ger{display:flex;gap:12px;align-items:center}
+.tipos-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;margin-top:8px;font-size:12.5px}.tipos-mini b{font-variant-numeric:tabular-nums}
+.barras{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:24px}
+.barras .b{flex:1;background:var(--brasa);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.barras .b.v{background:var(--acento)}.barras .b span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.barras-rot{display:flex;gap:3px;margin-top:4px}.barras-rot span{flex:1;text-align:center;font-size:9.5px;color:var(--dim)}
+.tbl-s{width:100%;border-collapse:collapse;min-width:0}.tbl-s th,.tbl-s td{padding:7px 8px;font-size:13px}.tbl-s th{position:static}
+.m .tbl-s th:nth-child(n+5),.m .tbl-s td:nth-child(n+5){display:none}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;z-index:200;box-shadow:var(--sombra);max-width:calc(100% - 32px);text-align:center}
+html:not(.m) .toast{bottom:24px;left:24px;transform:none}
+/* lado do parceiro · tela de acesso */
+.acesso{position:relative;min-height:100vh;min-height:100dvh;background:var(--tinta);color:#FFFFFF;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.acesso .fundo{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 110%,#5A1E08 0%,var(--tinta) 55%),linear-gradient(180deg,#141416,var(--tinta) 70%)}
+.acesso .fundo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.acesso .fundo img.torre{object-position:50% 32%}.acesso .fundo img.rua{object-position:50% 62%}
+.m .acesso .fundo img.torre{display:block}html:not(.m) .acesso .fundo img.rua{display:block}
+.acesso .fundo img{animation:respirar 28s ease-in-out infinite alternate}
+@keyframes respirar{from{transform:scale(1)}to{transform:scale(1.07)}}
+.acesso .veu-foto{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.28) 0%,rgba(11,11,13,.55) 40%,rgba(11,11,13,.92) 100%)}
+html:not(.m) .acesso .veu-foto{background:linear-gradient(90deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.62) 50%,rgba(11,11,13,.38) 100%)}
+.acesso .grelha{position:relative;flex:1;display:grid;grid-template-columns:1fr;align-content:end;gap:18px;padding:22px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));max-width:1180px;width:100%;margin:0 auto}
+html:not(.m) .acesso .grelha{grid-template-columns:1.1fr .9fr;align-items:center;align-content:center;gap:48px;padding-block:48px;min-height:100vh}
+.acesso .pitch{display:flex;flex-direction:column;gap:14px;position:relative;isolation:isolate}
+.acesso .pitch::before{content:"";position:absolute;inset:-28px -30% -28px -32px;z-index:-1;pointer-events:none;background:radial-gradient(70% 80% at 30% 50%,rgba(11,11,13,.78) 0%,rgba(11,11,13,.45) 45%,rgba(11,11,13,0) 75%)}
+.acesso .pitch .pitch-txt{margin:0;color:#FFFFFF;font-weight:500;font-size:19px;line-height:1.5;max-width:30ch;text-shadow:0 1px 2px rgba(0,0,0,.6),0 4px 22px rgba(0,0,0,.5)}
+html:not(.m) .acesso .pitch .pitch-txt{font-size:22px;max-width:34ch}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.m .acesso .provas{display:none}
+.provas{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
+.provas div{display:flex;flex-direction:column}.provas b{font-family:var(--display);font-weight:400;font-size:26px;color:#FFFFFF;font-variant-numeric:tabular-nums}.provas span{font-size:12.5px;color:#C9C5C0}
+.acesso .cartao-acesso{background:rgba(11,11,13,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);width:100%;max-width:440px;justify-self:center}
+html:not(.m) .acesso .cartao-acesso{padding:30px 28px;justify-self:end}
+.cartao-acesso .campo label{color:#C9C5C0}
+.cartao-acesso .campo-ic{position:relative}.cartao-acesso .campo-ic svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8E8A86;pointer-events:none}
+.acesso .cartao-acesso .campo-ic input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#FFFFFF;padding-left:40px;padding-right:44px}
+.cartao-acesso input::placeholder{color:#75716D}.cartao-acesso input:focus{border-color:var(--brasa);outline:none;box-shadow:0 0 0 3px rgba(169,133,89,.25)}
+.erro-campo{color:var(--bad);font-size:12.5px}.erro-campo:empty{display:none}
+.cartao-acesso .erro{color:#FFB4AE;font-size:12.5px;min-height:1.2em;margin-top:-4px}.cartao-acesso .erro:empty{display:none}
+.cartao-acesso .olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#8E8A86;display:grid;place-items:center;border-radius:8px}.cartao-acesso .olho svg{position:static;transform:none;width:18px;height:18px}
+.cartao-acesso .btn.bronze{background:var(--brasa);color:var(--tinta);border-color:var(--brasa);font-weight:600;letter-spacing:.02em}
+.cartao-acesso .btn.vazado{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.3)}
+.cartao-acesso .linha-op{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#C9C5C0}.cartao-acesso .linha-op label{display:flex;align-items:center;gap:8px}.cartao-acesso .linha-op input{width:18px;height:18px;padding:0;accent-color:var(--brasa)}
+.cartao-acesso a{color:#FF9B70}.cartao-acesso .sep{display:flex;align-items:center;gap:10px;color:#75716D;font-size:12px}.cartao-acesso .sep::before,.cartao-acesso .sep::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.acesso .rodape{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));font-size:11.5px;color:#8E8A86;max-width:1180px;width:100%;margin:0 auto}
+.acesso .rodape .legenda{display:flex;align-items:center;gap:6px}.acesso .rodape .legenda::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brasa)}
+/* cadastro */
+.c-cad-topo{background:var(--tinta);color:#FFFFFF;padding:18px max(16px,env(safe-area-inset-left,0px)) 16px;display:flex;flex-direction:column;gap:10px}
+.c-cad-topo .passo-rot{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brasa)}
+.c-cad-topo h1{font-family:var(--display);font-weight:300;font-size:24px}
+.c-login{display:flex;flex-direction:column;gap:12px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;width:100%}
+.c-login .confianca{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.c-login .confianca span{display:flex;align-items:center;gap:5px}.c-login .confianca svg{width:14px;height:14px;color:var(--brasa2)}
+/* capas de produto (materiais, destaque) */
+.capa{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#FF5A1F,var(--tinta));display:flex;align-items:flex-end;padding:12px 14px;color:#FFFFFF;margin-bottom:10px}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,0) 35%,rgba(11,11,13,.8) 100%)}
+.capa .sigla{position:absolute;right:14px;top:10px;font-family:var(--display);font-weight:300;font-size:44px;letter-spacing:.06em;color:rgba(255,255,255,.18)}
+.capa .rot{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px}.capa .rot b{font-family:var(--display);font-weight:400;font-size:18px}.capa .rot span{font-size:12px;color:#E2DED9}
+.capa .tag{position:absolute;left:12px;top:10px;z-index:1;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--brasa);color:var(--tinta);border-radius:999px;padding:3px 9px}
+.capa.alta{aspect-ratio:3/2}html:not(.m) .capa.alta{aspect-ratio:21/9}
+.destaque{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden}
+.destaque .capa{border-radius:0;margin:0}.destaque .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.c-topo-parceiro{display:flex;align-items:center;gap:10px}
+.c-topo-parceiro .foto{width:34px;height:34px;font-size:12px}
+.m .topo.parceiro .lin{height:56px}
+.benef{list-style:none;margin:0;padding:0;display:grid;gap:10px}.benef li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.benef .ic{width:34px;height:34px;border-radius:9px;background:var(--brasa-bg);color:var(--brasa2);display:grid;place-items:center}.benef .ic svg{width:17px;height:17px}.benef b{display:block}.benef span{color:var(--muted);font-size:13px}
+.passos{display:flex;gap:6px;margin:12px 0 16px}.passos span{flex:1;height:4px;border-radius:2px;background:var(--card3)}.passos span.ok{background:var(--brasa)}
+.tipos{display:grid;grid-template-columns:1fr;gap:8px}html:not(.m) .tipos{grid-template-columns:1fr 1fr}
+.tipos label{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.tipos label:has(input:checked){border-color:var(--brasa2);background:var(--brasa-bg)}.tipos input{position:absolute;opacity:0;pointer-events:none}.tipos b{font-size:14px}.tipos span{font-size:12.5px;color:var(--muted)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:12px;border:1px solid var(--line);border-radius:10px}.aceite input{width:20px;height:20px;flex:none}
+.c-wrap{max-width:960px;margin:0 auto;padding-block:14px calc(var(--nav) + 24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+html:not(.m) .c-wrap{padding-bottom:48px}
+.c-grid{display:grid;grid-template-columns:1fr;gap:12px}html:not(.m) .c-grid{grid-template-columns:1fr 320px}
+/* início e meus dados em coluna única; o gerente vive no canto inferior */
+html:not(.m) .c-grid.c-uma{grid-template-columns:1fr;max-width:880px}
+html:not(.m) .c-wrap{padding-bottom:110px}
+.carrossel .carr-area{position:relative}
+.carrossel .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.carrossel .trilho::-webkit-scrollbar{display:none}
+.carrossel .slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.carrossel .slide .capa{border-radius:0;margin:0}.carrossel .slide .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.carrossel .seta{position:absolute;top:30%;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(11,11,13,.55);color:#FFFFFF;display:none;place-items:center;z-index:2;padding:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html:not(.m) .carrossel .seta{display:grid}.carrossel .seta.esq{left:12px}.carrossel .seta.dir{right:12px}.carrossel .seta svg{width:20px;height:20px}.carrossel .seta:hover{background:rgba(11,11,13,.8)}
+.pontos{display:flex;justify-content:center;gap:6px;margin-top:10px}.pontos span{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s;position:relative;overflow:hidden}.pontos span.on{width:28px}
+.pontos span.on::after{content:"";position:absolute;inset:0;background:var(--brasa);transform-origin:left;animation:carrTempo 6s linear forwards}.carrossel.pausado .pontos span.on::after{animation-play-state:paused}
+@keyframes carrTempo{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ger-flut{position:fixed;right:12px;bottom:calc(var(--nav) + 12px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:5px 5px 5px 6px;box-shadow:var(--sombra);max-width:calc(100% - 24px)}
+.ger-flut .foto.g{width:36px;height:36px;font-size:12px}.ger-flut .gtxt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ger-flut .gtxt b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}.ger-flut .gtxt .eyebrow,.ger-flut .gtxt .sub{display:none}
+.ger-flut .zap{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--brasa);color:var(--tinta);border-radius:999px;width:40px;height:40px;text-decoration:none;font-weight:600;font-size:13px;flex:none}
+.ger-flut .zap svg{width:20px;height:20px}.ger-flut .zap span{display:none}
+html:not(.m) .ger-flut{right:24px;bottom:24px;border-radius:16px;padding:10px 12px;gap:12px}html:not(.m) .ger-flut .foto.g{width:44px;height:44px;font-size:14px}
+html:not(.m) .ger-flut .gtxt .eyebrow,html:not(.m) .ger-flut .gtxt .sub{display:block}html:not(.m) .ger-flut .gtxt .eyebrow{font-size:9.5px}html:not(.m) .ger-flut .gtxt b{font-size:14px;max-width:190px}
+html:not(.m) .ger-flut .zap{width:auto;height:40px;padding:0 14px}html:not(.m) .ger-flut .zap span{display:inline}
+@media (prefers-reduced-motion:reduce){.carrossel .trilho{scroll-behavior:auto}.pontos span{transition:none}.pontos span.on::after{animation:none;transform:none}}
+
+.c-nav{display:none;gap:4px;border-bottom:1px solid var(--line)}html:not(.m) .c-nav{display:flex}
+.c-nav button{border:0;background:none;padding:10px 14px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}.c-nav button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--brasa2)}
+.mat{display:grid;grid-template-columns:1fr;gap:10px}html:not(.m) .mat{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.mat .cartao h3{font-family:var(--display);font-weight:400;font-size:17px}.mat .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aviso-c{border-left:3px solid var(--brasa);padding:10px 12px;background:var(--card);border-radius:0 10px 10px 0}.aviso-c.novo{border-left-color:var(--acento)}.aviso-c .q{font-size:11.5px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nums .kpi .val{font-size:20px}
+@media (prefers-reduced-motion:reduce){.folha,.veu{transition:none}}
+/* ===================== CARA "BRASA" (ADR-004): camada arrojada sobre os componentes ===================== */
+body{font-size:15px}
+html:not(.pronto) .folha,html:not(.pronto) .veu{transition:none}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.025em}
+.eyebrow{font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--brasa2)}
+::selection{background:var(--brasa);color:var(--tinta)}
+/* espaço reservado do logotipo da incorporadora (26/11/2026, pedido do administrador): no lugar do logotipo, até chegar o arquivo */
+.logo-ph{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border:1.5px dashed currentColor;border-radius:10px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;white-space:nowrap;line-height:1}
+.marca.grande .logo-ph{height:64px;padding:0 22px;font-size:15px;border-width:2px;border-radius:14px}.m .marca.grande .logo-ph{height:52px;font-size:13px}
+.m .topo .logo-ph{height:34px;padding:0 10px;font-size:10px}
+.logo-ph.mini{height:22px;padding:0 8px;font-size:9px;border-width:1px;border-radius:6px;color:#8E8A86}
+input:not([type]){background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-width:0;width:100%;color:var(--text);font-size:16px}
+select,input[type=text],input[type=search],input[type=email],input[type=tel],input[type=password],input[type=date],input[type=number],textarea{border-radius:12px}
+select:focus,input:focus,textarea:focus{border-color:var(--brasa);outline:none;box-shadow:0 0 0 3px rgba(255,90,31,.22)}
+html:not(.m) input:not([type]){font-size:14px;padding:8px 10px}
+/* ambiente de teste: etiqueta fixa, discreta, que não some */
+.amb-teste{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:300;display:flex;gap:8px;align-items:center;
+  background:repeating-linear-gradient(-45deg,#FFD23F 0 10px,#FFC20A 10px 20px);color:#0B0B0D;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}
+.amb-teste b{text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.m .amb-teste span{display:none}
+html.teste .topo{padding-top:calc(30px + env(safe-area-inset-top,0px))}
+.aviso-teste{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:#FFD9C8;background:rgba(255,90,31,.14);border:1px solid rgba(255,90,31,.4);border-radius:12px;padding:9px 11px}
+/* topo: vidro escuro, marca branca */
+.topo{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.topo .titulo{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em}
+.icone{border-radius:999px;border-color:var(--line)}
+/* botões: pílulas, peso alto, brasa com texto tinta */
+.btn{border-radius:999px;font-weight:700;letter-spacing:-.005em;transition:transform .12s,box-shadow .2s,background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.primario{background:var(--brasa);color:var(--tinta);border-color:var(--brasa)}
+.btn.primario:hover{box-shadow:0 10px 24px rgba(255,90,31,.35);border-color:var(--brasa)}
+.btn.bronze{background:var(--brasa);color:var(--tinta);border-color:var(--brasa);font-weight:800}
+.btn.bronze:hover{box-shadow:0 12px 30px rgba(255,90,31,.45)}
+.btn.mini{border-radius:999px}
+.faixa{background:var(--tinta);color:#FFFFFF;border-bottom:0;font-weight:500}.faixa b{color:var(--brasa);text-transform:uppercase;letter-spacing:.12em;font-size:11px}.faixa button{color:#AAA6A1}
+/* títulos grandes e números de impacto */
+.cab{margin-bottom:16px}
+.cab h1{font-weight:800;font-size:32px;line-height:1.02;letter-spacing:-.035em}
+html:not(.m) .cab h1{font-size:44px}
+.cab p{font-size:14px}
+.kpis{gap:10px}
+.kpi{border:0;background:var(--card);box-shadow:0 1px 0 var(--line);padding:14px 16px;border-radius:18px;position:relative;overflow:hidden}
+.kpi .rot{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.kpis .kpi:first-child{background:var(--tinta);color:#FFFFFF}.kpis .kpi:first-child .rot,.kpis .kpi:first-child .sub{color:#AAA6A1}
+:root[data-theme="dark"] .kpis .kpi:first-child{background:var(--brasa);color:var(--tinta)}:root[data-theme="dark"] .kpis .kpi:first-child .rot,:root[data-theme="dark"] .kpis .kpi:first-child .sub{color:rgba(11,11,13,.72)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kpis .kpi:first-child{background:var(--brasa);color:var(--tinta)}:root:not([data-theme="light"]) .kpis .kpi:first-child .rot,:root:not([data-theme="light"]) .kpis .kpi:first-child .sub{color:rgba(11,11,13,.72)}}
+.kpi.acento .val{color:var(--brasa2)}
+.nums .kpi .val{font-size:26px}
+/* área de trabalho do parceiro (27/11/2026, ADR-006): busca, atalhos e jornada do negócio */
+.sub-ola{margin:6px 0 0;color:var(--muted);font-size:15px}
+.busca-emp{background:var(--tinta);color:#FFFFFF;border-radius:var(--r);padding:20px 18px;display:grid;gap:14px;background-image:radial-gradient(80% 120% at 100% 0%,rgba(255,90,31,.35),rgba(255,90,31,0) 60%)}
+html:not(.m) .busca-emp{grid-template-columns:1fr 1fr;align-items:end;padding:26px 28px}
+.busca-emp h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.02;letter-spacing:-.035em;margin-top:6px}.busca-emp h2 em{font-style:normal;color:#FF8A5B}
+.busca-form{display:flex;gap:8px}.busca-form input{flex:1;background:#FFFFFF;color:#0B0B0D;border:0;min-height:48px}.busca-form .btn{min-height:48px}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px}html:not(.m) .atalhos{grid-template-columns:repeat(3,1fr)}
+.atalho{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:44px;color:var(--text);transition:transform .12s,box-shadow .2s,border-color .2s}
+.atalho:hover{border-color:var(--brasa);box-shadow:var(--sombra)}.atalho:active{transform:scale(.98)}
+.atalho .ic{width:36px;height:36px;border-radius:11px;background:var(--brasa-bg);color:var(--brasa2);display:grid;place-items:center}.atalho .ic svg{width:18px;height:18px}
+.atalho b{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.02em;line-height:1.15}.atalho span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.m .atalho span{display:none}
+.jornada{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0;counter-reset:j}
+.jornada li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:10px;padding:0 0 14px}
+.jornada li::before{counter-increment:j;content:counter(j);width:28px;height:28px;border-radius:50%;background:var(--brasa);color:var(--tinta);font-weight:800;display:grid;place-items:center;font-size:13px;z-index:1}
+.jornada li:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line2)}
+.jornada b{display:block}.jornada span{font-size:13px;color:var(--muted)}
+.mat-busca{display:flex;gap:8px;margin-bottom:12px}.mat-busca input{flex:1}
+.chip.termo{margin-right:4px}
+.cab h1.ola{font-weight:800;font-size:34px;line-height:1;letter-spacing:-.04em}html:not(.m) .cab h1.ola{font-size:48px}
+.bnav button{min-height:64px;position:relative}.bnav .cont{position:absolute;top:4px;left:calc(50% + 6px);margin:0;background:var(--brasa);color:var(--tinta);font-weight:700}
+.hoje button{font-weight:700;border-color:var(--line2);min-height:40px;padding:6px 14px}
+.hoje button::after{color:var(--brasa2)}
+/* abas e navegação: pílula ativa */
+.abas{border-bottom:0;gap:6px;padding:4px;background:var(--card);border-radius:999px;width:max-content;max-width:100%;box-shadow:0 1px 0 var(--line)}
+.abas button{border-radius:999px;border-bottom:0;margin:0;padding:9px 16px;font-weight:700}
+.abas button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+.abas button[aria-selected="true"] .cont{background:var(--brasa);color:var(--tinta)}
+.c-nav{border-bottom:0;gap:6px}.c-nav button{border-radius:999px;border-bottom:0;margin:0;padding:9px 16px;font-weight:700}
+.c-nav button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+.bnav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-bottom:0;border:0;border-radius:24px;background:var(--tinta);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bnav button{color:#8E8A86;font-weight:700;font-size:10.5px;min-height:60px}
+.bnav button[aria-current="true"]{color:#FFFFFF}.bnav button[aria-current="true"] svg{color:var(--tinta);background:var(--brasa);border-radius:999px;padding:3px 12px;width:46px;height:28px;box-sizing:border-box}
+.pag,.c-wrap{padding-bottom:calc(var(--nav) + 40px + env(safe-area-inset-bottom,0px))}
+.m .lote{bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom,0px))}
+.ger-flut{bottom:calc(var(--nav) + 22px + env(safe-area-inset-bottom,0px))}
+.toast{background:var(--tinta);color:#FFFFFF;font-weight:600;border:1px solid rgba(255,255,255,.12);bottom:calc(var(--nav) + 80px + env(safe-area-inset-bottom,0px))}
+/* cartões e listas */
+.filtros,.tabela-wrap,.cartao,.cartao-p,.dup,.destaque,.carrossel .slide{border-radius:var(--r);border-color:var(--line)}
+.cartao h3{font-weight:800;font-size:17px}
+.cartao-p .nome{font-weight:800}
+.foto{background:var(--brasa);color:var(--tinta);font-weight:800}
+.chip{font-weight:700}
+th{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+.secao h3{color:var(--brasa2);font-weight:800;letter-spacing:.14em}
+.barras .b{background:var(--brasa);border-radius:6px 6px 0 0}
+.passos span{height:6px;border-radius:3px}
+.aviso-c{border-left-width:4px;border-radius:0 14px 14px 0}
+.folha header h2{font-weight:800;font-size:19px}
+/* capas de produto: sigla gigante, brasa por baixo */
+.capa{border-radius:18px;background:radial-gradient(120% 120% at 0% 100%,#FF5A1F 0%,#8A2A07 38%,#0B0B0D 78%)}
+.capa::after{background:linear-gradient(180deg,rgba(11,11,13,0) 30%,rgba(11,11,13,.86) 100%)}
+.capa .sigla{font-family:var(--display);font-weight:800;font-size:72px;letter-spacing:-.05em;color:rgba(255,255,255,.14);top:2px}
+.capa .rot b{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.025em}
+.capa .tag{background:var(--brasa);color:var(--tinta);font-weight:800}
+.mat .cartao h3{font-family:var(--display);font-weight:800;font-size:19px}
+/* cadastro: topo brasa */
+.c-cad-topo{background:radial-gradient(140% 120% at 100% 0%,#FF5A1F 0%,#9C2F06 45%,#0B0B0D 100%);padding-top:calc(22px + env(safe-area-inset-top,0px))}
+html.teste .c-cad-topo{padding-top:calc(40px + env(safe-area-inset-top,0px))}
+.c-cad-topo .passo-rot{color:#FFD2BF;font-family:var(--body);font-weight:800}
+.c-cad-topo h1{font-weight:800;font-size:32px;letter-spacing:-.035em;line-height:1.05}
+.tipos label{border-radius:16px}.tipos label:has(input:checked){border-color:var(--brasa);background:var(--brasa-bg);box-shadow:inset 0 0 0 1px var(--brasa)}
+/* tela de acesso: manchete grande, faixa de produtos correndo */
+.acesso{background:#0B0B0D}
+.acesso .fundo img{filter:grayscale(.15) contrast(1.08)}
+.acesso .veu-foto{background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,.55) 38%,rgba(11,11,13,.96) 78%),radial-gradient(90% 60% at 0% 100%,rgba(255,90,31,.45) 0%,rgba(255,90,31,0) 70%)}
+html:not(.m) .acesso .veu-foto{background:linear-gradient(90deg,rgba(11,11,13,.94) 0%,rgba(11,11,13,.7) 48%,rgba(11,11,13,.25) 100%),radial-gradient(70% 90% at 0% 100%,rgba(255,90,31,.5) 0%,rgba(255,90,31,0) 65%)}
+.acesso .pitch::before{display:none}
+/* sem foto (26/11/2026): brilho em brasa no lugar; o véu só escurece quando houver foto */
+.acesso .fundo:not(:has(img)){background:radial-gradient(55% 50% at 88% 10%,rgba(255,90,31,.55) 0%,rgba(255,90,31,0) 70%),radial-gradient(70% 55% at 0% 100%,rgba(255,90,31,.38) 0%,rgba(255,90,31,0) 70%),linear-gradient(160deg,#1C0E08 0%,#0B0B0D 62%)}
+.acesso .fundo:not(:has(img)) .veu-foto{display:none}
+.acesso .pitch .marca.grande svg{height:46px}
+.acesso .pitch .chamada{margin:6px 0 0;font-family:var(--display);font-weight:800;font-size:44px;line-height:.95;letter-spacing:-.045em;color:#FFFFFF;max-width:11ch;text-wrap:balance}
+.acesso .pitch .chamada em{font-style:normal;color:var(--brasa)}
+html:not(.m) .acesso .pitch .chamada{font-size:clamp(64px,6.4vw,96px)}
+.acesso .pitch .pitch-txt{font-weight:500;font-size:16px;color:#E2DED9;max-width:34ch;text-shadow:none}
+html:not(.m) .acesso .pitch .pitch-txt{font-size:19px}
+.acesso .pitch .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.acesso .pitch .selos span{font-size:12px;font-weight:700;color:#FFFFFF;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;background:rgba(11,11,13,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.acesso .pitch .selos span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brasa);margin-right:7px;vertical-align:1px}
+html.teste .acesso .grelha{padding-top:44px}
+.m .acesso .pitch .selos{display:none}
+.m .acesso .pitch .chamada{font-size:40px}
+.m .acesso .pitch .marca.grande svg{height:40px}
+.m .acesso .veu-foto{background:linear-gradient(180deg,rgba(11,11,13,.62) 0%,rgba(11,11,13,.5) 30%,rgba(11,11,13,.94) 66%),radial-gradient(90% 50% at 0% 100%,rgba(255,90,31,.4) 0%,rgba(255,90,31,0) 70%)}
+html.teste.m .acesso .grelha{padding-top:52px}
+/* coluna única (celular e janelas estreitas): o cartão alinha com o texto à esquerda, em vez de centralizar sozinho */
+.m .acesso .cartao-acesso{justify-self:start;max-width:520px}.m .acesso .pitch{max-width:520px}
+.acesso .cartao-acesso{background:rgba(11,11,13,.72);border-color:rgba(255,255,255,.12);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.acesso .cartao-acesso::before{content:"Entrar";font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;color:#FFFFFF;margin-bottom:2px}
+.acesso .cartao-acesso .campo-ic input{border-radius:14px;min-height:50px;background:rgba(255,255,255,.07)}
+.cartao-acesso input:focus{border-color:var(--brasa);box-shadow:0 0 0 3px rgba(255,90,31,.3)}
+.cartao-acesso .btn.bronze{min-height:52px;font-size:16px;letter-spacing:0}
+.cartao-acesso .btn.vazado{min-height:50px}
+.cartao-acesso .btn.vazado:hover{border-color:var(--brasa);color:#FFFFFF}
+.letreiro{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);background:rgba(11,11,13,.6);margin-bottom:10px}
+.letreiro .rolo{display:flex;gap:28px;width:max-content;padding:10px 0;animation:letreiro 40s linear infinite}
+.letreiro span{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap;display:flex;align-items:center;gap:28px}
+.letreiro span::after{content:"";width:7px;height:7px;background:var(--brasa);transform:rotate(45deg)}
+@keyframes letreiro{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.letreiro .rolo{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="amb-teste" id="ambTeste" role="status" hidden><b>Ambiente de teste</b><span>só nesta máquina · dados fictícios</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<!-- ============================ TOPO ============================ -->
+<header class="topo" id="topo">
+  <div class="lin">
+    <a class="marca" id="topoMarcaInterna" href="#" onclick="return false" aria-label="Logo da incorporadora"><span class="logo-ph">[ LOGO INCORPORADORA ]</span></a><a class="marca" id="topoMarcaParceiro" href="#" onclick="return false" aria-label="Logo da incorporadora" hidden><span class="logo-ph">[ LOGO INCORPORADORA ]</span></a>
+    <span class="titulo" id="topoTitulo"></span>
+    <div class="c-topo-parceiro" id="topoParceiro" hidden><div class="foto" id="topoAvatar">—</div></div>
+    <button class="icone" id="btSair" onclick="sairInterno()" aria-label="Sair" title="Sair" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg></button>
+    <button class="icone" onclick="alternarTema()" aria-label="Tema claro ou escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<div class="faixa" id="faixa"><b>Beta</b><span class="longo">base zerada: nada aqui é real. O que você cadastrar fica só neste navegador.</span><span class="curto">base zerada · nada aqui é real</span><button onclick="faixaFechada=true;$('#faixa').hidden=true" aria-label="Fechar">✕</button></div>
+
+<!-- ============================ PAINEL INTERNO ============================ -->
+<main id="painel" class="pag">
+  <div class="abas" role="tablist" id="abasPainel"></div>
+
+  <section id="p-parceiros">
+    <div class="cab"><div><h1>Parceiros</h1><p id="subPerfil"></p></div>
+      <div style="display:flex;gap:8px"><button class="btn mini m-so" onclick="abrirFiltros()">Filtros <span id="nFiltros"></span></button><button class="btn primario mini" id="btNovo" onclick="abrirForm()">+ Novo</button></div></div>
+    <div class="hoje" id="hoje"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="filtros filtros-mesa" id="filtros">
+      <div class="campo"><label for="fGer">Gerente</label><select id="fGer" onchange="filtrar()"></select></div>
+      <div class="campo"><label for="fUf">Estado</label><select id="fUf" onchange="filtrar()"></select></div>
+      <div class="campo"><label for="fTipo">Tipo de cadastro</label><select id="fTipo" onchange="filtrar()"><option value="">Todos</option><option>Corretor autônomo</option><option>Corretor de imobiliária</option><option>Dono de imobiliária</option><option>Estagiário</option></select></div>
+      <div class="campo"><label for="fImob">Imobiliária</label><input id="fImob" list="dlImob" placeholder="Todas" onchange="filtrar()"><datalist id="dlImob"></datalist></div>
+      <div class="campo"><label for="fSt">Status</label><select id="fSt" onchange="filtrar()"><option value="">Todos</option><option>Ativo</option><option>Inativo</option><option>Pendente de aprovação</option><option>Bloqueado</option></select></div>
+      <div class="campo"><label for="fAcesso">Acesso ao app</label><select id="fAcesso" onchange="filtrar()"><option value="">Todos</option><option value="7d">Em atividade (entrou em 7 dias)</option><option value="30d">Acessou nos últimos 30 dias</option><option value="parado">Parado (mais de 30 dias sem entrar)</option><option value="com">Com cadastro</option><option value="sem">Sem cadastro</option></select></div>
+      <div class="campo"><label for="fVendas">Vendas</label><select id="fVendas" onchange="filtrar()"><option value="">Todos</option><option value="12m">Vendeu nos últimos 12 meses</option><option value="sem">Nunca vendeu</option></select></div>
+      <div class="campo"><label for="fEtapa">Etapa (funil)</label><select id="fEtapa" onchange="filtrar()"></select></div>
+      <div class="campo"><label for="fOrig">Origem</label><select id="fOrig" onchange="filtrar()"></select></div>
+      <div class="campo"><label for="fOrd">Classificar por</label><select id="fOrd" onchange="filtrar()"><option value="id">ID</option><option value="nome">Nome</option><option value="criado">Data de cadastro</option><option value="atualizado">Data de atualização</option><option value="acesso">Último acesso</option><option value="vgv12">Vendas 12 meses</option></select></div>
+      <div class="campo"><label for="fDir">Ordem</label><select id="fDir" onchange="filtrar()"><option value="asc">Crescente</option><option value="desc">Decrescente</option></select></div>
+      <div class="campo"><label for="fPp">Itens por página</label><select id="fPp" onchange="filtrar()"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></div>
+      <div class="campo larga"><label for="fBusca">Busca: ID, nome, telefone, CRECI ou e-mail</label><div class="linha2"><input type="search" id="fBusca" placeholder="Digite e pressione Enter" onkeydown="if(event.key==='Enter')filtrar()" oninput="if(!this.value)filtrar()"><button class="btn" style="flex:0" onclick="limpar()">Limpar</button></div></div>
+    </div>
+    <div class="barra"><div class="total" id="total"></div>
+      <div class="acoes"><button class="btn mini" id="btExportar" onclick="exportar()">Exportar CSV</button></div>
+      <div class="lote" id="lote"><b id="loteN"></b>
+        <button class="btn mini" data-coord onclick="loteAcao('gerente')">Trocar gerente</button>
+        <button class="btn mini" data-coord onclick="abrirDividir()">Dividir entre gerentes</button>
+        <button class="btn mini" onclick="loteAcao('status')">Status</button>
+        <button class="btn mini" onclick="selecao.clear();desenharLista()">Desmarcar</button></div>
+    </div>
+    <div class="tabela-wrap"><table><thead><tr>
+      <th class="c"><input type="checkbox" id="selTudo" onchange="selecionarPagina(this.checked)" aria-label="Selecionar página"></th>
+      <th>Status</th><th>ID</th><th>Corretor</th><th>Imobiliária / autônomo</th><th>E-mail</th><th>Gerente</th><th>Cadastro</th><th>Último acesso</th><th title="Última visita do gerente responsável à imobiliária do parceiro">Visita à imob.</th><th>Vendas 12m</th>
+    </tr></thead><tbody id="corpo"></tbody></table></div>
+    <div class="cartoes" id="cartoes"></div>
+    <div class="pagin"><div id="pagInfo"></div><div class="bts"><button class="btn mini" id="btAnt" onclick="pagina(-1)">‹ Anterior</button><button class="btn mini" id="btProx" onclick="pagina(1)">Próxima ›</button></div></div>
+  </section>
+
+  <section id="p-inteligencia" hidden>
+    <div class="cab"><div><h1>Inteligência</h1><p id="intSub"></p></div><div class="campo" id="intGerCampo" style="min-width:160px"><label for="intGer">Gerente</label><select id="intGer" onchange="desenharInteligencia()"></select></div></div>
+    <div class="kpis" id="intKpis"></div>
+    <div class="lista" style="grid-template-columns:1fr">
+      <div class="cartao"><h3>Vendas por mês (últimos 12 meses)</h3><div class="sub">unidades vendidas por parceiros do recorte</div><div class="barras" id="intBarras"></div><div class="barras-rot" id="intBarrasRot"></div></div>
+      <div class="cartao"><h3>Parceiros que mais venderam</h3><div class="sub">VGV acumulado · meses com venda nos últimos 12 · última venda</div><div style="overflow-x:auto;margin-top:8px"><table class="tbl-s" id="intRank"></table></div></div>
+    </div>
+  </section>
+
+  <section id="p-gerentes" hidden>
+    <div class="cab"><div><h1>Gerentes</h1><p>Carteira de cada gerente, por tipo de parceiro. Transferência um a um na ficha; em massa pela lista; dividida aqui.</p></div></div>
+    <div class="lista" id="gerCards"></div>
+  </section>
+
+  <section id="p-imobs" hidden>
+    <div class="cab"><div><h1>Imobiliárias</h1><p id="imobSub"></p></div><div style="display:flex;gap:8px"><input type="search" id="imobBusca" placeholder="Buscar" style="width:160px" oninput="desenharImobs()"><button class="btn mini" data-escreve onclick="abrirImob()">+ Nova</button></div></div>
+    <div class="lista" id="imobs"></div>
+  </section>
+
+  <section id="p-acessos" hidden>
+    <div class="cab"><div><h1>Acessos ao app</h1><p>Log de uso do app pelos parceiros. Só o administrador vê o log completo.</p></div></div>
+    <div class="kpis" id="acKpis"></div>
+    <div class="cartao" style="margin-bottom:12px"><h3>Acessos por dia (30 dias)</h3><div class="barras" id="acBarras"></div><div class="barras-rot" id="acBarrasRot"></div></div>
+    <div class="filtros"><div class="campo"><label for="acAcao">Ação</label><select id="acAcao" onchange="desenharAcessos()"></select></div><div class="campo"><label for="acDisp">Dispositivo</label><select id="acDisp" onchange="desenharAcessos()"><option value="">Todos</option><option>celular</option><option>computador</option></select></div><div class="campo"><label for="acDias">Período</label><select id="acDias" onchange="desenharAcessos()"><option value="7">7 dias</option><option value="30" selected>30 dias</option></select></div><div class="campo larga"><label for="acBusca">Parceiro</label><input type="search" id="acBusca" placeholder="nome ou ID" oninput="desenharAcessos()"></div></div>
+    <div class="barra"><div class="total" id="acTotal"></div><div class="acoes"><button class="btn mini" onclick="exportarAcessos()">Exportar CSV</button></div></div>
+    <div class="cartao" style="padding:0;overflow-x:auto"><table class="tbl-s" id="acTab"></table></div>
+    <div class="pagin"><div id="acInfo"></div><div class="bts"><button class="btn mini" onclick="acPag(-1)">‹</button><button class="btn mini" onclick="acPag(1)">›</button></div></div>
+  </section>
+
+  <section id="p-contas" hidden>
+    <div class="cab"><div><h1>Acessos internos</h1><p>Quem entra no painel e com qual perfil. Só o administrador cria e remove.</p></div><button class="btn primario mini" onclick="abrirConta()">+ Novo acesso</button></div>
+    <div class="sub" id="contasTotal" style="margin-bottom:10px"></div>
+    <div class="lista" id="contasLista"></div>
+  </section>
+
+  <section id="p-duplicados" hidden>
+    <div class="cab"><div><h1>Duplicados</h1><p>Mesmo e-mail ou mesmo nome no mesmo DDD, como o relatório da migração aponta. "Manter este" inativa os outros com o motivo.</p></div></div>
+    <div id="dups" style="display:grid;gap:10px"></div>
+  </section>
+
+  <section id="p-mais" hidden>
+    <div class="cab"><div><h1>Mais</h1><p id="maisPerfil"></p></div></div>
+    <div class="lista" id="maisLista"></div>
+  </section>
+</main>
+
+<!-- ============================ LADO DO PARCEIRO ============================ -->
+<main id="parceiro" hidden>
+  <div id="c-login" class="acesso">
+    <div class="fundo" aria-hidden="true">
+      <div class="veu-foto"></div>
+    </div>
+    <div class="grelha">
+      <div class="pitch">
+        <span class="marca escura grande" role="img" aria-label="Logo da incorporadora"><span class="logo-ph">[ LOGO INCORPORADORA ]</span></span>
+        <h1 class="sr-only">[Incorporadora] Parcerias</h1>
+        <p class="eyebrow" style="color:#FF8A5B;margin:8px 0 0">Programa de parceiros [Incorporadora]</p>
+        <p class="chamada">Venda [Incorporadora] com <em>tudo na mão.</em></p>
+        <p class="pitch-txt">Tabelas, materiais, agenda de visitas e o seu gerente de parcerias num só lugar.</p>
+        <div class="selos"><span>Materiais com data de atualização</span><span>Gerente a um toque no WhatsApp</span><span>Visita ao stand agendada pelo app</span></div>
+              </div>
+      <form class="cartao-acesso" onsubmit="entrar();return false" novalidate>
+        <div class="campo"><label for="lgUser">E-mail</label><div class="campo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="lgUser" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false"></div></div>
+        <div class="campo"><label for="lgSenha">Senha</label><div class="campo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lgSenha" type="password" autocomplete="current-password"><button type="button" class="olho" onclick="alternarSenha()" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="campo primeiro" id="lgPrimeiro" hidden><p class="aviso-teste">Primeiro acesso desta conta no ambiente de teste. A senha que você digitou acima vira a senha dela, só neste navegador. Repita para confirmar.</p><label for="lgSenha2">Confirmar senha</label><div class="campo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lgSenha2" type="password" autocomplete="new-password"></div></div>
+        <div class="erro" id="lgErro" role="alert"></div>
+        <button type="submit" class="btn bronze larga" id="lgEntrar">Entrar</button>
+        <div class="linha-op"><label><input type="checkbox" id="lgManter" checked>Manter conectado</label><a href="#" onclick="esqueciSenha();return false">Esqueci minha senha</a></div>
+        <div class="sep">ainda não é parceiro?</div>
+        <button type="button" class="btn vazado larga" onclick="abrirCadastro()">Quero ser parceiro [Incorporadora]</button>
+        <div class="sub" style="text-align:center;color:#9A948A;margin-top:-4px">Cadastro em 2 minutos.</div>
+              </form>
+    </div>
+    <div class="letreiro" aria-hidden="true"><div class="rolo" id="letreiro"></div></div>
+    <div class="rodape"><span class="logo-ph mini" role="img" aria-label="Logo da incorporadora">[ LOGO INCORPORADORA ]</span><span class="legenda">Programa de parceiros [Incorporadora]</span><a href="#" id="lnkInterno" onclick="irPara('painel');return false" style="color:#7C766C;text-decoration:none" hidden>Área interna</a></div>
+  </div>
+
+  <div id="c-cadastro" hidden>
+    <div class="c-cad-topo"><span class="marca escura" role="img" aria-label="Logo da incorporadora"><span class="logo-ph">[ LOGO INCORPORADORA ]</span></span><span class="passo-rot" id="cadPassoRot">Passo 1 de 4</span><h1 id="cadTitulo">Como você atua?</h1></div>
+    <form class="c-login" id="cad" onsubmit="return false" novalidate>
+      <div class="passos" id="passos"><span class="ok"></span><span></span><span></span><span></span></div>
+      <div class="confianca"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Leva 2 minutos</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Dados protegidos (LGPD)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Sem custo para o parceiro</span></div>
+      <div class="passo" data-passo="1"><div class="tipos">
+        <label><input type="radio" name="tipo" value="Corretor autônomo" checked><b>Corretor autônomo</b><span>Tenho CRECI e atuo por conta própria</span></label>
+        <label><input type="radio" name="tipo" value="Corretor de imobiliária"><b>Corretor de imobiliária</b><span>Atuo vinculado a uma imobiliária</span></label>
+        <label><input type="radio" name="tipo" value="Dono de imobiliária"><b>Dono de imobiliária</b><span>Cadastro a imobiliária e vejo meus corretores</span></label>
+        <label><input type="radio" name="tipo" value="Estagiário"><b>Estagiário</b><span>Ainda sem CRECI definitivo</span></label></div></div>
+      <div class="passo" data-passo="2" hidden><div class="form">
+        <div class="campo larga"><label for="pNome">Nome completo</label><input id="pNome" type="text" autocomplete="name"></div>
+        <div class="campo"><label for="pZap">WhatsApp</label><input id="pZap" type="tel" placeholder="(11) 9xxxx-xxxx" oninput="mascaraTel(this)" autocomplete="tel"></div>
+        <div class="campo"><label for="pMail">E-mail</label><input id="pMail" type="email" autocomplete="email"></div>
+        <div class="campo"><label for="pCpf">CPF</label><input id="pCpf" type="text" inputmode="numeric" placeholder="000.000.000-00" oninput="mascaraCpf(this)"></div>
+        <div class="campo"><label for="pSenha">Senha (8+ com letras e números)</label><input id="pSenha" type="password" autocomplete="new-password"></div>
+        <div class="campo larga"><label for="pSenha2">Confirmar senha</label><input id="pSenha2" type="password" autocomplete="new-password"></div></div><div class="erro" id="erro2"></div></div>
+      <div class="passo" data-passo="3" hidden><div class="form">
+        <div class="campo"><label for="pCreci">CRECI</label><input id="pCreci" type="text" inputmode="numeric"></div>
+        <div class="campo"><label for="pCreciUf">UF do CRECI</label><select id="pCreciUf"></select></div>
+        <div class="campo larga" id="campoImob"><label for="pImob">Imobiliária</label><input id="pImob" list="dlImob" placeholder="Busque na lista ou digite uma nova"></div>
+        <div class="campo"><label for="pUf">Estado onde atua</label><select id="pUf"></select></div>
+        <div class="campo"><label for="pCidade">Cidade</label><input id="pCidade" type="text" autocomplete="address-level2"></div>
+        <div class="campo larga"><label for="pFoto">Foto (opcional)</label><input id="pFoto" type="file" accept="image/*"></div></div><div class="erro" id="erro3"></div></div>
+      <div class="passo" data-passo="4" hidden>
+        <label class="aceite"><input type="checkbox" id="pAceite"><span>Li e aceito os <a href="#" onclick="return false">termos de uso</a> e a <a href="#" onclick="return false">política de privacidade</a> do [Incorporadora] Parcerias. O aceite fica registrado com data, hora e versão (v1.0, texto a aprovar pelo jurídico).</span></label>
+        <p class="sub">Depois do aceite, enviamos um código por WhatsApp para confirmar o número antes de ativar a conta.</p><div class="erro" id="erro4"></div></div>
+      <div style="display:flex;gap:8px;justify-content:space-between;margin-top:6px"><button type="button" class="btn" id="btVoltar" onclick="passoIr(-1)">Voltar</button><button type="button" class="btn primario" id="btAvancar" onclick="passoIr(1)" style="flex:1">Continuar</button></div>
+    </form>
+  </div>
+
+  <div id="c-area" hidden>
+    <nav class="c-nav" id="cNav"></nav>
+    <div class="c-wrap" id="cConteudo"></div>
+  </div>
+</main>
+
+<div class="ger-flut" id="gerFlut" hidden></div>
+<nav class="bnav" id="bnav"></nav>
+
+<!-- ============================ FOLHAS ============================ -->
+<div class="veu" id="veu" onclick="fecharFolhas()"></div>
+<aside class="folha" id="ficha" aria-label="Ficha do parceiro">
+  <header><div class="foto" id="fFoto">—</div><h2 id="fTitulo">—</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo">
+    <div class="acoes" id="fAcoes"></div>
+    <div class="secao"><h3>Inteligência</h3><div class="nums" id="fNums"></div><div class="sub" id="fAcessoResumo" style="margin-top:8px"></div></div>
+    <div class="secao"><h3>Dados</h3><div class="grade" id="fDados"></div></div>
+    <div class="secao" id="fImobSec" hidden><h3>Imobiliária</h3><div id="fImob"></div></div>
+    <div class="secao"><h3>Observações internas</h3><div class="obs" id="fObs"></div></div>
+    <div class="secao"><h3>Histórico</h3><ul class="hist" id="fHist"></ul></div>
+  </div>
+</aside>
+
+<aside class="folha" id="shFiltros" aria-label="Filtros">
+  <header><h2>Filtros</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo" id="shFiltrosCorpo"></div>
+  <footer><button class="btn" onclick="limpar()">Limpar</button><button class="btn primario" onclick="fecharFolhas();filtrar()">Aplicar</button></footer>
+</aside>
+
+<aside class="folha" id="shConta" aria-label="Acesso interno">
+  <header><h2 id="ctTitulo">Novo acesso interno</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><div class="form">
+    <div class="campo larga"><label for="ctNome">Nome completo</label><input id="ctNome" type="text" autocomplete="off"></div>
+    <div class="campo larga"><label for="ctEmail">E-mail</label><input id="ctEmail" type="email" inputmode="email" autocapitalize="none" autocomplete="off"></div>
+    <div class="campo larga" id="ctPerfilCampo"><label for="ctPerfil">Tipo de acesso</label><select id="ctPerfil"></select></div>
+    <div class="campo"><label for="ctSenha">Senha inicial (6+)</label><input id="ctSenha" type="password" autocomplete="new-password"></div>
+    <div class="campo"><label for="ctSenha2">Confirmar senha</label><input id="ctSenha2" type="password" autocomplete="new-password"></div>
+    <div class="campo larga"><div class="erro-campo" id="ctErro" role="alert"></div></div>
+    <div class="campo larga" style="display:flex;gap:8px"><button class="btn primario" onclick="salvarConta()">Salvar</button><button class="btn" onclick="fecharFolhas()">Cancelar</button></div>
+  </div></div>
+</aside>
+<aside class="folha" id="shForm" aria-label="Parceiro">
+  <header><h2 id="mFormTitulo">Novo parceiro</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><div class="form">
+    <div class="campo larga"><label for="nNome">Nome completo</label><input id="nNome" type="text"></div>
+    <div class="campo"><label for="nZap">WhatsApp</label><input id="nZap" type="tel" placeholder="(11) 9xxxx-xxxx" oninput="mascaraTel(this)"></div>
+    <div class="campo"><label for="nMail">E-mail</label><input id="nMail" type="email"></div>
+    <div class="campo"><label for="nCpf">CPF</label><input id="nCpf" type="text" inputmode="numeric" oninput="mascaraCpf(this)"></div>
+    <div class="campo"><label for="nTipo">Tipo</label><select id="nTipo"><option>Corretor autônomo</option><option>Corretor de imobiliária</option><option>Dono de imobiliária</option><option>Estagiário</option></select></div>
+    <div class="campo"><label for="nCreci">CRECI</label><input id="nCreci" type="text"></div>
+    <div class="campo"><label for="nImob">Imobiliária</label><input id="nImob" list="dlImob"></div>
+    <div class="campo"><label for="nUf">Estado</label><select id="nUf"></select></div>
+    <div class="campo"><label for="nCidade">Cidade</label><input id="nCidade" type="text"></div>
+    <div class="campo"><label for="nGer">Gerente</label><select id="nGer"></select></div>
+    <div class="campo"><label for="nSt">Status</label><select id="nSt"><option>Ativo</option><option>Inativo</option><option>Pendente de aprovação</option><option>Bloqueado</option></select></div>
+    <div class="campo larga"><label for="nMotivo">Motivo do status (se inativo ou bloqueado)</label><input id="nMotivo" type="text"></div>
+  </div><div class="erro" id="nErro"></div><p class="sub">Antes de gravar, o sistema confere se o WhatsApp, o e-mail ou o CPF já existem. Se existir, abre o cadastro encontrado.</p></div>
+  <footer><button class="btn" onclick="fecharFolhas()">Cancelar</button><button class="btn primario" onclick="salvarForm()">Gravar</button></footer>
+</aside>
+
+<aside class="folha" id="shLote" aria-label="Ação em lote">
+  <header><h2 id="mLoteTitulo">Trocar gerente</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><div class="form"><div class="campo larga"><label id="mLoteRot" for="mLoteSel">Novo valor</label><select id="mLoteSel"></select></div><div class="campo larga" id="mLoteMotivoWrap" hidden><label for="mLoteMotivo">Motivo</label><input id="mLoteMotivo" type="text"></div></div><p class="sub" id="mLoteN"></p></div>
+  <footer><button class="btn" onclick="fecharFolhas()">Cancelar</button><button class="btn primario" onclick="confirmarLote()">Aplicar</button></footer>
+</aside>
+
+<aside class="folha" id="shDividir" aria-label="Dividir entre gerentes">
+  <header><h2 id="divTitulo">Dividir entre gerentes</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo">
+    <div class="form" id="divOrigemWrap"><div class="campo"><label for="divTipo">Só parceiros do tipo</label><select id="divTipo" onchange="divPreview()"><option value="">Todos os tipos</option><option>Corretor autônomo</option><option>Corretor de imobiliária</option><option>Dono de imobiliária</option><option>Estagiário</option></select></div><div class="campo"><label for="divQtd">Quantos transferir</label><input id="divQtd" type="number" min="1" oninput="divPreview()"></div></div>
+    <div class="secao"><h3>Para quem</h3><div id="divDestinos" style="display:grid;gap:8px"></div></div>
+    <div class="sub" id="divPrev"></div>
+  </div>
+  <footer><button class="btn" onclick="fecharFolhas()">Cancelar</button><button class="btn primario" onclick="confirmarDividir()">Transferir</button></footer>
+</aside>
+
+<aside class="folha" id="shImob" aria-label="Imobiliária">
+  <header><h2>Imobiliária</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><div class="form">
+    <div class="campo larga"><label for="iNome">Nome</label><input id="iNome" type="text"></div>
+    <div class="campo"><label for="iCnpj">CNPJ</label><input id="iCnpj" type="text"></div>
+    <div class="campo"><label for="iUf">Estado</label><select id="iUf"></select></div>
+    <div class="campo larga"><label for="iCidade">Cidade</label><input id="iCidade" type="text"></div>
+  </div><div class="erro" id="iErro"></div></div>
+  <footer><button class="btn" onclick="fecharFolhas()">Cancelar</button><button class="btn primario" onclick="salvarImob()">Gravar</button></footer>
+</aside>
+
+<aside class="folha" id="shVisita" aria-label="Registrar visita">
+  <header><h2 id="visTitulo">Registrar visita à imobiliária</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><div class="form"><div class="campo"><label for="visData">Data</label><input id="visData" type="date"></div><div class="campo"><label for="visGer">Gerente</label><select id="visGer"></select></div><div class="campo larga"><label for="visObs">O que foi tratado</label><textarea id="visObs" rows="3"></textarea></div></div></div>
+  <footer><button class="btn" onclick="fecharFolhas()">Cancelar</button><button class="btn primario" onclick="salvarVisita()">Registrar</button></footer>
+</aside>
+
+<aside class="folha" id="shMeus" aria-label="Meus dados">
+  <header><h2>Editar meus dados</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><div class="form">
+    <div class="campo"><label for="mdZap">WhatsApp</label><input id="mdZap" type="tel" oninput="mascaraTel(this)"></div>
+    <div class="campo"><label for="mdMail">E-mail</label><input id="mdMail" type="email"></div>
+    <div class="campo larga"><label for="mdImob">Imobiliária</label><input id="mdImob" list="dlImob" placeholder="Deixe vazio se for autônomo"></div>
+    <div class="campo"><label for="mdUf">Estado</label><select id="mdUf"></select></div>
+    <div class="campo"><label for="mdCidade">Cidade</label><input id="mdCidade" type="text"></div>
+  </div><div class="erro" id="mdErro"></div><p class="sub">CPF e nome não são editáveis pelo parceiro. Seu gerente vê a alteração.</p></div>
+  <footer><button class="btn" onclick="fecharFolhas()">Cancelar</button><button class="btn primario" onclick="salvarMeusDados()">Salvar</button></footer>
+</aside>
+
+<aside class="folha" id="shLog" aria-label="Acessos do parceiro">
+  <header><h2 id="logTitulo">Acessos</h2><button class="icone" onclick="fecharFolhas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="corpo"><ul class="hist" id="logLista"></ul></div>
+</aside>
+
+<script>
+/* =============== utilidades =============== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const soDig = s => String(s || '').replace(/\D/g, '');
+const semAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const limpo = s => String(s || '').replace(/\s+/g, ' ').trim();
+const fmtTel = d => { d = soDig(d); const n = d.startsWith('55') ? d.slice(2) : d; return n.length === 11 ? `(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}` : n.length === 10 ? `(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}` : n; };
+const fmtData = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
+const fmtHora = d => d ? new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+const fmtN = n => Number(n || 0).toLocaleString('pt-BR');
+const fmtR = n => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+const fmtRk = n => n >= 1e9 ? 'R$ ' + (n / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' bi' : n >= 1e6 ? 'R$ ' + (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : n >= 1e3 ? 'R$ ' + Math.round(n / 1e3) + ' mil' : fmtR(n);
+const iniciais = n => String(n || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+const HOJE = new Date(); HOJE.setHours(12, 0, 0, 0);
+const diasAtras = n => new Date(HOJE.getTime() - n * 864e5);
+const relativo = d => { if (!d) return ''; const n = Math.round((HOJE - new Date(d)) / 864e5); return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : n < 30 ? `há ${n} dias` : n < 365 ? `há ${Math.round(n / 30)} meses` : `há ${Math.round(n / 365)} anos`; };
+const ymKey = d => { d = new Date(d); return d.getFullYear() * 12 + d.getMonth(); };
+let toastT = null;
+function toast(msg) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3600); }
+function mascaraTel(el) { let d = soDig(el.value).slice(0, 11); el.value = d.length > 7 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d; }
+function mascaraCpf(el) { let d = soDig(el.value).slice(0, 11); el.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
+function cpfValido(v) { const d = soDig(v); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false; const c = n => { let s = 0; for (let i = 0; i < n; i++) s += +d[i] * (n + 1 - i); return (s * 10) % 11 % 10 === +d[n]; }; return c(9) && c(10); }
+function alternarTema() { const r = document.documentElement; const escuro = r.dataset.theme === 'dark' || (!r.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('parcerias-tema', r.dataset.theme); } catch (e) {} }
+try { const t = localStorage.getItem('parcerias-tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+/* celular primeiro: o arquivo "app" é sempre celular; o "plataforma" muda pela largura */
+const VISTA = document.documentElement.dataset.vista;
+const mobile = () => VISTA === 'app' || innerWidth < 760;
+function aplicarVista() { document.documentElement.classList.toggle('m', mobile()); $$('.m-so').forEach(e => e.hidden = !mobile()); }
+addEventListener('resize', () => { aplicarVista(); desenharNav(); });
+
+/* =============== gerador determinístico (dados fictícios) =============== */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rnd = mulberry32(20261022); const ri = n => Math.floor(rnd() * n); const pick = a => a[ri(a.length)];
+function pesado(pares) { const tot = pares.reduce((s, p) => s + p[1], 0); let x = rnd() * tot; for (const [v, p] of pares) { x -= p; if (x < 0) return v; } return pares[pares.length - 1][0]; }
+const UFS = ['SP','RJ','MG','PR','SC','RS','ES','BA','GO','DF','MT','MS','PE','CE'];
+const GERENTES = [{ nome: '[Gerente 1]', zap: '' }]; // espaço reservado (ADR-005): o administrador cadastra os gerentes reais
+const P_ETAPA = [['Novo',0],['Qualificação',0],['Imersão',0],['Relacionamento',0],['Oportunidades',0],['Sem interação',0]]; // só as etapas do funil; sem contagens
+const P_ORIG = [['Importado de planilha',0],['Órulo',0],['Cadastro manual',0],['Portal',0],['Ativação IA',0],['Número da roleta',0],['Não informada',0]]; // só as origens possíveis; sem contagens
+const PRODUTOS = Array.from({ length: 11 }, (_, i) => '[Empreendimento ' + (i + 1) + ']'); // espaços reservados (26/11/2026): o 1º é o lançamento em destaque, do 2º ao 5º em obras, o resto breve lançamento
+{ const el = document.getElementById("letreiro"); if (el) el.innerHTML = [...PRODUTOS, ...PRODUTOS].map(p => "<span>" + p + "</span>").join(""); } // letreiro da tela de acesso (ADR-004): duas voltas para o laço não ter emenda
+const ACOES = [['Entrou',40],['Abriu materiais',25],['Baixou tabela de preços',12],['Abriu book',8],['Agendou visita',5],['Editou dados',4],['Leu avisos',6],['Abriu meus negócios',0],['Divulgou empreendimento',0],['Falou com o gerente',0]];
+const TIPOS = ['Corretor autônomo','Corretor de imobiliária','Dono de imobiliária','Estagiário'];
+
+// Base zerada (27/11/2026, ADR-005): nenhum parceiro, imobiliária, visita, acesso ou duplicado de exemplo.
+// O parceiro de teste (em branco) só é criado quando alguém entra com "parceiro@teste.com.br"; até lá o painel mostra 0.
+const IMOBS = []; const BASE = []; const POR_ID = new Map(); const LOG = []; const DUPS = [];
+const ID_TESTE = 900001; // fora da faixa dos cadastros (que contam a partir de 1)
+function criarParceiroTeste() { if (POR_ID.has(ID_TESTE)) return POR_ID.get(ID_TESTE); const p = { id: ID_TESTE, nome: 'Parceiro de teste', tipo: 'Corretor autônomo', tel: '', email: 'parceiro@teste.com.br', gerente: GERENTES[0].nome, uf: 'SP', cidade: '', imob: '', status: 'Ativo', etapa: 'Novo', origem: 'Cadastro manual', tag: '', verificado: false, criado: new Date(HOJE), atualizado: new Date(HOJE), cpf: '', creci: '', acesso: null, vendas: [], motivo: '' }; p.busca = semAcento(`${p.id} ${p.nome} ${p.email}`); BASE.push(p); POR_ID.set(p.id, p); return p; }
+
+/* =============== derivadas =============== */
+const vendas12 = p => p.vendas.filter(v => v.data >= diasAtras(365));
+const vgv12 = p => vendas12(p).reduce((s, v) => s + v.vgv, 0);
+const meses12 = p => new Set(vendas12(p).map(v => ymKey(v.data))).size;
+const ultimaVenda = p => p.vendas.length ? p.vendas[p.vendas.length - 1].data : null;
+const vgvTotal = p => p.vendas.reduce((s, v) => s + v.vgv, 0);
+const imobDe = p => p.imob ? IMOBS.find(i => i.nome === p.imob) : null;
+const ultimaVisitaImob = im => im && im.visitas.length ? im.visitas[im.visitas.length - 1] : null;
+const ativo30 = p => p.acesso && p.acesso.ultimo >= diasAtras(30);
+
+/* =============== persistência da demonstração =============== */
+let MUT = { sessao: null, contas: [], removidas: [], p: {}, novos: [], obs: {}, hist: {}, visitas: {}, agend: [], lidos: [], logado: null, log: [], imobs: [] };
+try { const s = localStorage.getItem('parcerias-beta'); if (s) MUT = { ...MUT, ...JSON.parse(s, (k, v) => (k === 'data' || k === 'quando' || k === 'ultimo' || k === 'criado' || k === 'atualizado' || k === 'desde') && typeof v === 'string' ? new Date(v) : v) }; } catch (e) {}
+function salvar() { try { localStorage.setItem('parcerias-beta', JSON.stringify(MUT)); } catch (e) {} }
+function aplicarMut() {
+  if (MUT.logado === ID_TESTE) criarParceiroTeste(); // sessão do parceiro de teste sobrevive ao recarregar
+  for (const n of MUT.novos) if (!POR_ID.has(n.id)) { n.vendas = n.vendas || []; n.busca = semAcento(`${n.id} ${n.nome} ${n.tel} ${n.email} ${n.creci || ''}`); BASE.unshift(n); POR_ID.set(n.id, n); }
+  for (const [id, m] of Object.entries(MUT.p)) { const p = POR_ID.get(+id); if (p) Object.assign(p, m); }
+  for (const im of MUT.imobs) if (!IMOBS.find(i => i.nome === im.nome)) IMOBS.push({ ...im, visitas: [] });
+  for (const [nome, vs] of Object.entries(MUT.visitas)) { const im = IMOBS.find(i => i.nome === nome); if (im) { for (const v of vs) if (!im.visitas.some(x => +x.data === +v.data && x.gerente === v.gerente)) im.visitas.push(v); im.visitas.sort((a, b) => a.data - b.data); } }
+  for (const l of MUT.log) LOG.unshift(l);
+}
+aplicarMut();
+function mutar(p, campos) { Object.assign(p, campos); MUT.p[p.id] = { ...(MUT.p[p.id] || {}), ...campos }; p.atualizado = new Date(); MUT.p[p.id].atualizado = p.atualizado; salvar(); }
+function registrar(p, campo, de, para) { (MUT.hist[p.id] ??= []).unshift({ q: new Date().toISOString(), quem: quem(), campo, de: String(de ?? ''), para: String(para ?? '') }); salvar(); }
+let reinicioPedido = false;   // confirmação em dois toques: janelas confirm() não abrem em todo lugar
+function reiniciar(bt) { if (!reinicioPedido) { reinicioPedido = true; if (bt) bt.textContent = 'Toque de novo para confirmar'; setTimeout(() => { reinicioPedido = false; if (bt) bt.textContent = 'Reiniciar'; }, 4000); return; } try { localStorage.removeItem('parcerias-beta'); } catch (e) {} location.reload(); }
+
+/* =============== perfil e navegação =============== */
+let perfil = { tipo: 'admin', gerente: '' }; let lado = 'painel'; let abaAtual = 'parceiros'; let abaC = 'inicio';
+const PERFIS = [['admin', 'Administrador'], ['dir', 'Diretor de parcerias'], ...GERENTES.map(g => ['ger:' + g.nome, 'Gerente de parcerias · ' + g.nome])];
+const souCoord = () => perfil.tipo === 'admin' || perfil.tipo === 'dir';
+const escreve = () => true;
+const quem = () => perfil.tipo === 'gerente' ? perfil.gerente : perfil.tipo === 'admin' ? 'Administrador' : perfil.tipo === 'dir' ? 'Diretoria' : 'Coordenação de parcerias';
+const noEscopo = p => perfil.tipo !== 'gerente' || p.gerente === perfil.gerente;
+function aplicarPerfil() {
+  const v = MUT.sessao ? MUT.sessao.perfil : 'admin'; perfil = v.startsWith('ger:') ? { tipo: 'gerente', gerente: v.slice(4) } : { tipo: v, gerente: '' };
+  const eraGer = $('#fGer').disabled; $('#fGer').disabled = perfil.tipo === 'gerente'; if (perfil.tipo === 'gerente') $('#fGer').value = perfil.gerente; else if (eraGer) $('#fGer').value = '';
+  $('#btExportar').hidden = !souCoord(); $('#btNovo').hidden = !escreve(); $$('[data-escreve]').forEach(b => b.hidden = !escreve()); $$('[data-coord]').forEach(b => b.hidden = !souCoord());
+  $('#subPerfil').textContent = perfil.tipo === 'gerente' ? `Só a carteira de ${perfil.gerente} · gerente de parcerias` : perfil.tipo === 'dir' ? 'Toda a base · diretor de parcerias' : 'Toda a base · administrador';
+  $('#maisPerfil').textContent = (MUT.sessao ? MUT.sessao.nome + ' · ' : '') + (PERFIS.find(x => x[0] === v) || ['', v])[1];
+  montarAbas(); desenharNav(); filtrar(); kpis(); desenharInteligencia(); desenharGerentes(); desenharImobs(); desenharMais(); if (perfil.tipo === 'admin') { desenharAcessos(); desenharContas(); }
+  aba(temAba(abaAtual) ? abaAtual : 'parceiros');
+}
+const ABAS = () => [['parceiros', 'Parceiros'], ['inteligencia', 'Inteligência'], ...(perfil.tipo !== 'gerente' ? [['gerentes', 'Gerentes']] : []), ['imobs', 'Imobiliárias'], ...(perfil.tipo === 'admin' ? [['acessos', 'Acessos'], ['contas', 'Acessos internos']] : []), ...(perfil.tipo !== 'gerente' ? [['duplicados', 'Duplicados']] : []), ['mais', 'Mais']];
+const temAba = n => ABAS().some(a => a[0] === n);
+function montarAbas() { $('#abasPainel').innerHTML = ABAS().filter(a => a[0] !== 'mais').map(a => `<button role="tab" aria-selected="${abaAtual === a[0]}" onclick="aba('${a[0]}')">${a[1]}${a[0] === 'duplicados' ? ` <span class="cont">${DUPS.length}</span>` : ''}</button>`).join(''); }
+function aba(n) { if (!temAba(n)) n = 'parceiros'; abaAtual = n; $$('#abasPainel [role=tab]').forEach((b, i) => b.setAttribute('aria-selected', ABAS().filter(a => a[0] !== 'mais')[i][0] === n)); $$('#painel > section').forEach(sec => sec.hidden = sec.id !== 'p-' + n); desenharNav(); window.scrollTo(0, 0); if (n === 'duplicados') desenharDups(); if (n === 'acessos') desenharAcessos(); if (n === 'contas') desenharContas(); }
+const ICONES = { parceiros: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4a3.5 3.5 0 0 1 0 7M21.5 20c0-3-2-5-5-5.4"/></svg>', inteligencia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M6 16V10M11 16V5M16 16v-7M21 16v-4"/></svg>', gerentes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>', imobs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>', mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>', inicio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>', materiais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 9h8M8 13h6"/></svg>', agendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', avisos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>', dados: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>' };
+function desenharNav() {
+  const nav = $('#bnav');
+  if (lado === 'painel') { const itens = ABAS().filter(a => !['acessos', 'contas', 'duplicados'].includes(a[0])).map(a => [a[0], a[0] === 'imobs' ? 'Imobs' : a[1]]); nav.innerHTML = itens.map(([k, r]) => `<button aria-current="${abaAtual === k || (k === 'mais' && ['acessos', 'contas', 'duplicados', 'mais'].includes(abaAtual))}" onclick="aba('${k}')">${ICONES[k]}${r}</button>`).join(''); $('#topoTitulo').textContent = !mobile() && MUT.sessao ? MUT.sessao.nome : ''; }
+  else if (MUT.logado && $('#c-area').hidden === false) { const itens = [['inicio', 'Início'], ['materiais', 'Materiais'], ['agendar', 'Agendar'], ['avisos', 'Avisos'], ['dados', 'Meus dados']]; nav.innerHTML = itens.map(([k, r]) => `<button aria-current="${abaC === k}" onclick="abaApp('${k}')">${ICONES[k]}${r}${k === 'avisos' && avisosNaoLidos() ? `<span class="cont">${avisosNaoLidos()}</span>` : ''}</button>`).join(''); $('#cNav').innerHTML = itens.map(([k, r]) => `<button aria-selected="${abaC === k}" onclick="abaApp('${k}')">${r}</button>`).join(''); }
+  else nav.innerHTML = '';
+  nav.hidden = !nav.innerHTML;
+}
+function irPara(l) { fecharFolhas(); if (l === 'painel' && !MUT.sessao) l = 'parceiro'; lado = l; $('#painel').hidden = l !== 'painel'; $('#parceiro').hidden = l !== 'parceiro'; if (l === 'parceiro') mostrarApp(); else { $('#gerFlut').hidden = true; aplicarPerfil(); pintarTopo(); } desenharNav(); window.scrollTo(0, 0); }
+/* topo: logotipo nos dois lados; some na tela de acesso */
+function pintarTopo() {
+  const p = lado === 'parceiro' ? parceiroLogado() : null; const noAcesso = lado === 'parceiro' && !p;
+  document.title = '[Incorporadora] Parcerias';
+  $('#topo').hidden = noAcesso; $('#faixa').hidden = noAcesso || faixaFechada;
+  $('#topoMarcaInterna').hidden = lado === 'parceiro'; $('#topoMarcaParceiro').hidden = lado !== 'parceiro';
+  $('#topo').classList.toggle('parceiro', lado === 'parceiro');
+  $('#topoParceiro').hidden = !p; if (p) $('#topoAvatar').textContent = iniciais(p.nome);
+  $('#btSair').hidden = !(lado === 'painel' && MUT.sessao); $('#lnkInterno').hidden = !MUT.sessao;
+  $('#topoTitulo').textContent = lado === 'painel' && MUT.sessao && !mobile() ? MUT.sessao.nome : '';
+}
+let faixaFechada = false;
+function alternarSenha() { const i = $('#lgSenha'); i.type = i.type === 'password' ? 'text' : 'password'; }
+
+/* =============== listas de apoio =============== */
+function montarListas() {
+  $('#fGer').innerHTML = `<option value="">Todos</option><option value="__sem">Sem gerente</option>` + GERENTES.map(g => `<option>${esc(g.nome)}</option>`).join('');
+  $('#fUf').innerHTML = `<option value="">Todos</option>` + UFS.map(u => `<option>${u}</option>`).join('');
+  for (const id of ['nUf', 'iUf', 'pUf', 'pCreciUf']) $('#' + id).innerHTML = UFS.map(u => `<option>${u}</option>`).join('');
+  $('#fEtapa').innerHTML = `<option value="">Todas</option>` + P_ETAPA.map(x => `<option>${x[0]}</option>`).join('');
+  $('#fOrig').innerHTML = `<option value="">Todas</option>` + P_ORIG.map(x => `<option>${x[0]}</option>`).join('') + `<option>Pelo gerente</option>`;
+  $('#nGer').innerHTML = `<option value="">Sem gerente (distribuir depois)</option>` + GERENTES.map(g => `<option>${esc(g.nome)}</option>`).join('');
+  $('#intGer').innerHTML = `<option value="">Todos os gerentes</option>` + GERENTES.map(g => `<option>${esc(g.nome)}</option>`).join('');
+  $('#visGer').innerHTML = GERENTES.map(g => `<option>${esc(g.nome)}</option>`).join('');
+  $('#acAcao').innerHTML = `<option value="">Todas</option>` + ACOES.map(a => `<option>${a[0]}</option>`).join('');
+  atualizarImobLista();
+}
+function atualizarImobLista() { $('#dlImob').innerHTML = IMOBS.map(i => `<option value="${esc(i.nome)}">`).join(''); }
+
+/* =============== indicadores =============== */
+function kpis() {
+  const esc_ = BASE.filter(noEscopo); const ativos = esc_.filter(p => p.status === 'Ativo');
+  const novos = esc_.filter(p => p.criado.getFullYear() === HOJE.getFullYear() && p.criado.getMonth() === HOJE.getMonth()).length;
+  const semG = ativos.filter(p => !p.gerente).length, pend = esc_.filter(p => p.status === 'Pendente de aprovação').length, a30 = esc_.filter(ativo30).length;
+  const semVisita = esc_.filter(p => p.imob && p.status === 'Ativo' && !ultimaVisitaImob(imobDe(p))).length;
+  const atalho = (n, rot, cls, acao) => n ? `<button class="${cls}" onclick="${acao}"><b>${fmtN(n)}</b> ${rot}</button>` : '';
+  $('#hoje').innerHTML = atalho(pend, 'pendentes para aprovar', 'alerta', "limpar();$('#fSt').value='Pendente de aprovação';filtrar()") + (perfil.tipo === 'gerente' ? '' : atalho(semG, 'sem gerente para distribuir', 'alerta', "limpar();$('#fGer').value='__sem';filtrar()")) + atalho(semVisita, 'parceiros de imobiliária nunca visitada', '', "limpar();$('#fTipo').value='Corretor de imobiliária';filtrar()") + atalho(a30, 'acessaram o app em 30 dias', 'acento', "limpar();$('#fAcesso').value='30d';filtrar()");
+  $('#kpis').innerHTML = `<div class="kpi"><div class="rot">Parceiros ativos</div><div class="val">${fmtN(ativos.length)}</div><div class="sub">de ${fmtN(esc_.length)}</div></div>
+    <div class="kpi acento"><div class="rot">Acessaram em 30 dias</div><div class="val">${fmtN(a30)}</div><div class="sub">${fmtN(esc_.filter(p => p.acesso).length)} com cadastro no app</div></div>
+    <div class="kpi"><div class="rot">Novos no mês</div><div class="val">${fmtN(novos)}</div><div class="sub">cadastros em ${HOJE.toLocaleDateString('pt-BR', { month: 'long' })}</div></div>
+    ${perfil.tipo === 'gerente' ? '' : `<div class="kpi ${semG ? 'alerta' : ''}"><div class="rot">Sem gerente</div><div class="val">${fmtN(semG)}</div><div class="sub">para distribuir</div></div>`}
+    <div class="kpi ${pend ? 'alerta' : ''}"><div class="rot">Pendentes</div><div class="val">${fmtN(pend)}</div><div class="sub">aguardam aprovação</div></div>`;
+}
+
+/* =============== lista de parceiros =============== */
+let resultado = [], pag = 1; const selecao = new Map();
+const F = id => $('#' + id).value;
+function filtrar() { pag = 1; calcular(); desenharLista(); kpis(); }
+function limpar() { for (const id of ['fUf', 'fTipo', 'fSt', 'fAcesso', 'fVendas', 'fEtapa', 'fOrig']) $('#' + id).value = ''; $('#fImob').value = ''; $('#fBusca').value = ''; if (perfil.tipo !== 'gerente') $('#fGer').value = ''; filtrar(); }
+function nFiltros() { return ['fUf', 'fTipo', 'fSt', 'fAcesso', 'fVendas', 'fEtapa', 'fOrig', 'fImob', 'fBusca'].filter(id => F(id)).length + (perfil.tipo !== 'gerente' && F('fGer') ? 1 : 0); }
+function calcular() {
+  const ger = perfil.tipo === 'gerente' ? perfil.gerente : F('fGer'), uf = F('fUf'), tipo = F('fTipo'), imob = semAcento(limpo(F('fImob'))), st = F('fSt'), ac = F('fAcesso'), vd = F('fVendas'), et = F('fEtapa'), orig = F('fOrig');
+  const q = semAcento(limpo(F('fBusca'))); const qd = soDig(q);
+  resultado = BASE.filter(p => {
+    if (ger === '__sem' ? p.gerente : ger && p.gerente !== ger) return false;
+    if (uf && p.uf !== uf) return false; if (tipo && p.tipo !== tipo) return false; if (imob && !semAcento(p.imob).includes(imob)) return false;
+    if (st && p.status !== st) return false; if (et && p.etapa !== et) return false; if (orig && p.origem !== orig) return false;
+    if (ac === '30d' && !ativo30(p)) return false; if (ac === '7d' && !(termo(p) && termo(p)[1] === 'Em atividade')) return false; if (ac === 'parado' && !(termo(p) && termo(p)[1] === 'Parado')) return false; if (ac === 'com' && !p.acesso) return false; if (ac === 'sem' && p.acesso) return false;
+    if (vd === '12m' && !vendas12(p).length) return false; if (vd === 'sem' && p.vendas.length) return false;
+    if (q) { if (qd.length >= 4 && p.tel.includes(qd)) return true; return p.busca.includes(q); }
+    return true;
+  });
+  const k = F('fOrd'), dir = F('fDir') === 'asc' ? 1 : -1;
+  const val = p => k === 'acesso' ? (p.acesso ? +p.acesso.ultimo : -1) : k === 'vgv12' ? vgv12(p) : k === 'nome' ? semAcento(p.nome) : k === 'criado' || k === 'atualizado' ? +p[k] : p.id;
+  resultado.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+  $('#nFiltros').textContent = nFiltros() ? `(${nFiltros()})` : '';
+}
+function pagina(d) { const pp = +F('fPp'); const max = Math.max(1, Math.ceil(resultado.length / pp)); pag = Math.min(max, Math.max(1, pag + d)); desenharLista(); window.scrollTo(0, 0); }
+const cls = s => s === 'Ativo' ? 'ativo' : s === 'Inativo' ? 'inativo' : s === 'Bloqueado' ? 'bloqueado' : 'pendente';
+// termômetro (ADR-006): o administrador vê quem está trabalhando. Em atividade = entrou nos últimos 7 dias; morno = até 30; parado = mais de 30.
+const termo = p => { if (!p.acesso) return null; const d = (HOJE - p.acesso.ultimo) / 864e5; return d <= 7 ? ['ativo', 'Em atividade'] : d <= 30 ? ['pendente', 'Morno'] : ['bloqueado', 'Parado']; };
+const termoChip = p => { const t = termo(p); return t ? `<span class="chip termo ${t[0]}">${t[1]}</span>` : ''; };
+const acessoTxt = p => p.acesso ? termoChip(p) + `<span class="num" title="${esc(fmtHora(p.acesso.ultimo))}">${fmtData(p.acesso.ultimo)}</span> <span class="sub">${relativo(p.acesso.ultimo)}</span>` : '<span class="semcad">Sem cadastro</span>';
+const visitaTxt = p => { if (!p.imob) return '<span class="sub">—</span>'; const v = ultimaVisitaImob(imobDe(p)); return v ? `<span class="num">${fmtData(v.data)}</span> <span class="sub">${esc(v.gerente.split(' ')[0])}</span>` : '<span class="semger">Nunca visitada</span>'; };
+const vendasTxt = p => { const v = vendas12(p); return v.length ? `<b class="num">${v.length} un.</b> <span class="sub">${fmtRk(vgv12(p))}</span>` : '<span class="sub">—</span>'; };
+function desenharLista() {
+  const pp = +F('fPp'); const ini = (pag - 1) * pp; const fatia = resultado.slice(ini, ini + pp);
+  $('#total').innerHTML = `${fmtN(resultado.length)} parceiros <small>com os filtros aplicados</small>`;
+  const zap = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>';
+  $('#corpo').innerHTML = fatia.length ? fatia.map(p => `<tr class="${selecao.has(p.id) ? 'sel' : ''}">
+      <td class="c"><input type="checkbox" ${selecao.has(p.id) ? 'checked' : ''} onchange="marcar(${p.id},this.checked)" aria-label="Selecionar"></td>
+      <td>${escreve() ? `<button class="chip ${cls(p.status)}" onclick="alternarStatus(${p.id})" title="Alternar ativo/inativo">${esc(p.status)}</button>` : `<span class="chip ${cls(p.status)}">${esc(p.status)}</span>`}</td>
+      <td><button class="idlink" onclick="abrirFicha(${p.id})">${p.id}</button></td>
+      <td><div class="nome">${esc(p.nome)}</div><a class="tel" href="https://wa.me/${p.tel}" target="_blank" rel="noopener">${zap}${fmtTel(p.tel)}</a>${p.verificado ? ' <span class="sub" title="Verificado">✓</span>' : ''}</td>
+      <td><div>${esc(p.imob) || esc(p.tipo)}</div><div class="sub">${p.imob ? esc(p.tipo) + ' · ' : ''}${esc(p.cidade)}/${esc(p.uf)} · <span class="etapa">${esc(p.etapa)}</span></div></td>
+      <td>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '<span class="sub">—</span>'}</td>
+      <td>${esc(p.gerente) || '<span class="semger">Sem gerente</span>'}</td>
+      <td><div class="num">${fmtData(p.criado)}</div><div class="sub">${esc(p.origem)}</div></td>
+      <td>${acessoTxt(p)}</td><td>${visitaTxt(p)}</td><td>${vendasTxt(p)}</td></tr>`).join('') : '<tr><td colspan="11" class="vazio">Nenhum parceiro com esses filtros.</td></tr>';
+  $('#cartoes').innerHTML = fatia.length ? fatia.map(p => `<div class="cartao-p ${selecao.has(p.id) ? 'sel' : ''}">
+      <input type="checkbox" class="sel-cx" ${selecao.has(p.id) ? 'checked' : ''} onchange="marcar(${p.id},this.checked)" aria-label="Selecionar">
+      <div class="corpo" onclick="abrirFicha(${p.id})"><div class="nome">${esc(p.nome)}</div>
+        <div class="l"><span class="chip ${cls(p.status)}">${esc(p.status)}</span><span class="mono">${p.id}</span><span>${esc(p.imob) || esc(p.tipo)} · ${esc(p.uf)}</span></div>
+        <div class="l"><span>${esc(p.gerente) || '<span class="semger">Sem gerente</span>'}</span><span>acesso: ${p.acesso ? relativo(p.acesso.ultimo) : '<span class="semcad">sem cadastro</span>'}</span>${p.imob ? `<span>visita: ${(ultimaVisitaImob(imobDe(p)) || {}).data ? relativo(ultimaVisitaImob(imobDe(p)).data) : '<span class="semger">nunca</span>'}</span>` : ''}${vendas12(p).length ? `<span>12m: ${vendas12(p).length} un. · ${fmtRk(vgv12(p))}</span>` : ''}</div></div>
+      <a class="icone" href="https://wa.me/${p.tel}" target="_blank" rel="noopener" aria-label="WhatsApp" style="color:var(--ok)">${zap}</a></div>`).join('') : '<div class="vazio">Nenhum parceiro com esses filtros.</div>';
+  const max = Math.max(1, Math.ceil(resultado.length / pp));
+  $('#pagInfo').textContent = resultado.length ? `${fmtN(ini + 1)}–${fmtN(Math.min(ini + pp, resultado.length))} de ${fmtN(resultado.length)} · página ${pag} de ${fmtN(max)}` : '';
+  $('#btAnt').disabled = pag === 1; $('#btProx').disabled = pag >= max;
+  $('#selTudo').checked = fatia.length > 0 && fatia.every(p => selecao.has(p.id));
+  $('#lote').classList.toggle('on', selecao.size > 0); $('#loteN').textContent = `${selecao.size} selecionado${selecao.size > 1 ? 's' : ''}`;
+  $$('#lote [data-coord]').forEach(b => b.hidden = !souCoord());
+}
+function marcar(id, on) { on ? selecao.set(id, POR_ID.get(id)) : selecao.delete(id); desenharLista(); }
+function selecionarPagina(on) { const pp = +F('fPp'); resultado.slice((pag - 1) * pp, pag * pp).forEach(p => on ? selecao.set(p.id, p) : selecao.delete(p.id)); desenharLista(); }
+function abrirFiltros() { const c = $('#shFiltrosCorpo'); c.appendChild($('#filtros')); $('#filtros').classList.remove('filtros-mesa'); abrirFolha('shFiltros'); }
+function abrirFolha(id) { $$('.folha').forEach(f => f.classList.remove('on')); $('#' + id).classList.add('on'); $('#veu').classList.add('on'); }
+function fecharFolhas() { $$('.folha').forEach(f => f.classList.remove('on')); $('#veu').classList.remove('on'); const f = $('#filtros'); if (f.parentElement.id === 'shFiltrosCorpo') { $('#p-parceiros .kpis').after(f); f.classList.add('filtros-mesa'); } }
+
+/* =============== ações =============== */
+function alternarStatus(id) { if (!escreve()) return; const p = POR_ID.get(id); const de = p.status; const para = de === 'Ativo' ? 'Inativo' : 'Ativo'; registrar(p, 'status', de, para); mutar(p, { status: para, motivo: para === 'Inativo' ? 'inativado na lista' : '' }); filtrar(); toast(`${p.nome}: ${para}`); }
+let loteTipo = '', loteAlvo = null;   // loteAlvo: um parceiro só (pela ficha); null = seleção da lista
+function loteAcao(t, id, valor) {
+  if (!escreve()) return toast('Diretoria só lê.'); loteTipo = t; loteAlvo = id || null; const p = id ? POR_ID.get(id) : null;
+  $('#mLoteTitulo').textContent = (t === 'gerente' ? 'Trocar gerente' : 'Mudar status') + (p ? ` · ${p.nome}` : ''); $('#mLoteRot').textContent = t === 'gerente' ? 'Novo gerente' : 'Novo status';
+  $('#mLoteSel').innerHTML = t === 'gerente' ? `<option value="">Sem gerente</option>` + GERENTES.map(g => `<option>${esc(g.nome)}</option>`).join('') : ['Ativo', 'Inativo', 'Pendente de aprovação', 'Bloqueado'].map(s => `<option>${s}</option>`).join('');
+  if (valor !== undefined) $('#mLoteSel').value = valor; else if (p) $('#mLoteSel').value = p[t === 'gerente' ? 'gerente' : 'status'];
+  $('#mLoteMotivoWrap').hidden = t !== 'status'; $('#mLoteMotivo').value = p ? p.motivo || '' : '';
+  $('#mLoteN').textContent = p ? 'Fica registrado no histórico do parceiro.' : `Aplica a ${selecao.size} parceiro(s). Cada um ganha uma linha no histórico.`; abrirFolha('shLote');
+}
+function confirmarLote() { const v = $('#mLoteSel').value, c = loteTipo === 'gerente' ? 'gerente' : 'status'; let n = 0; const alvos = loteAlvo ? [POR_ID.get(loteAlvo)] : [...selecao.values()]; for (const p of alvos) if (p[c] !== v || c === 'status') { if (p[c] !== v) registrar(p, c, p[c] || '(vazio)', v || '(vazio)'); mutar(p, c === 'status' ? { status: v, motivo: limpo($('#mLoteMotivo').value) } : { gerente: v }); n++; } fecharFolhas(); if (!loteAlvo) selecao.clear(); filtrar(); desenharGerentes(); if (loteAlvo) abrirFicha(loteAlvo); toast(loteAlvo ? (c === 'gerente' ? `Gerente: ${v || 'sem gerente'}` : `Status: ${v}`) : `${n} parceiro(s) atualizados`); }
+function exportar() { const cab = ['ID', 'Nome', 'Tipo', 'WhatsApp', 'E-mail', 'Imobiliária', 'Cidade', 'UF', 'Gerente', 'Status', 'Etapa', 'Origem', 'Cadastro', 'Atualização', 'Último acesso', 'Última visita à imob.', 'Vendas 12m (un.)', 'VGV 12m', 'Meses com venda (12m)', 'Última venda']; const linhas = resultado.map(p => { const v = ultimaVisitaImob(imobDe(p)); return [p.id, p.nome, p.tipo, fmtTel(p.tel), p.email, p.imob, p.cidade, p.uf, p.gerente, p.status, p.etapa, p.origem, fmtData(p.criado), fmtData(p.atualizado), p.acesso ? fmtData(p.acesso.ultimo) : 'Sem cadastro', v ? fmtData(v.data) : '', vendas12(p).length, vgv12(p), meses12(p), fmtData(ultimaVenda(p))].map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(';'); }); baixar(`parceiros-${HOJE.toISOString().slice(0, 10)}.csv`, '﻿' + [cab.join(';'), ...linhas].join('\r\n')); logar(`Exportação: ${quem()}, ${resultado.length} parceiros`); toast(`Exportação registrada: ${fmtN(resultado.length)} parceiros.`); }
+function baixar(nome, conteudo) {
+  // publicado como página privada (artefato), o navegador não baixa arquivo: copia o CSV
+  if (window.PARCERIAS_ARTEFATO) { try { navigator.clipboard.writeText(conteudo).then(() => toast('CSV copiado para a área de transferência (no produto, baixa o arquivo).'), () => toast('Não deu para copiar aqui; no produto, o arquivo é baixado.')); } catch (e) { toast('No produto, o arquivo é baixado.'); } return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([conteudo], { type: 'text/csv;charset=utf-8' })); a.download = nome; a.click(); } catch (e) {}
+}
+function logar(txt) { /* eventos internos: no produto vão para `eventos` */ console.info('[evento]', txt); }
+
+/* =============== ficha =============== */
+let fichaId = null;
+function abrirFicha(id) {
+  const p = POR_ID.get(id); if (!p) return; fichaId = id;
+  $('#fFoto').textContent = iniciais(p.nome); $('#fTitulo').textContent = `${p.nome} · ${id}`;
+  const meu = noEscopo(p);
+  const v12 = vendas12(p), uv = ultimaVenda(p);
+  $('#fNums').innerHTML = `<div class="kpi"><div class="rot">Vendas totais</div><div class="val">${p.vendas.length}</div><div class="sub">${p.vendas.length ? fmtRk(vgvTotal(p)) : 'nunca vendeu'}</div></div>
+    <div class="kpi"><div class="rot">Meses c/ venda (12m)</div><div class="val">${meses12(p)}<span class="sub"> de 12</span></div><div class="sub">${v12.length} un. · ${fmtRk(vgv12(p))}</div></div>
+    <div class="kpi"><div class="rot">Última venda</div><div class="val" style="font-size:16px">${uv ? fmtData(uv) : '—'}</div><div class="sub">${uv ? relativo(uv) : ''}</div></div>`;
+  const nLog = LOG.filter(l => l.id === id).length;
+  $('#fAcessoResumo').innerHTML = p.acesso ? `App: último acesso <b>${fmtHora(p.acesso.ultimo)}</b> (${relativo(p.acesso.ultimo)}) pelo ${p.acesso.dispositivo} · ${p.acesso.total} acessos desde ${fmtData(p.acesso.desde)}${perfil.tipo === 'admin' && nLog ? ` · <a href="#" onclick="verLog(${id});return false">ver os ${nLog} acessos dos últimos 30 dias</a>` : ''}` : '<span class="semcad">Sem cadastro no app: ainda não criou a senha nem acessou.</span>';
+  const campo = (r, v, falta) => `<div class="campo"><div class="rot">${r}</div><div class="v ${v ? '' : 'falta'}">${v || falta || '—'}</div></div>`;
+  $('#fDados').innerHTML = [campo('Status', `<span class="chip ${cls(p.status)}">${esc(p.status)}</span>${p.motivo ? ' <span class="sub">' + esc(p.motivo) + '</span>' : ''}`), campo('Tipo', esc(p.tipo)),
+    campo('WhatsApp', `<a class="tel" href="https://wa.me/${p.tel}" target="_blank" rel="noopener">${fmtTel(p.tel)}</a>`), campo('E-mail', esc(p.email), 'não informado'),
+    campo('CPF', esc(p.cpf), 'não veio na base de origem'), campo('CRECI', esc(p.creci), 'não informado'),
+    campo('Estado / cidade', `${esc(p.uf)} · ${esc(p.cidade)}`), campo('Imobiliária', esc(p.imob), 'autônomo'),
+    campo('Gerente', esc(p.gerente), 'sem gerente'), campo('Etapa', esc(p.etapa)), campo('Origem', esc(p.origem)), campo('Tag', esc(p.tag), 'sem tag'),
+    campo('Cadastro', fmtData(p.criado)), campo('Atualização', fmtData(p.atualizado))].join('');
+  const im = imobDe(p); $('#fImobSec').hidden = !im;
+  if (im) { const vs = [...im.visitas].reverse(); $('#fImob').innerHTML = `<div class="sub" style="margin-bottom:8px"><b>${esc(im.nome)}</b> · ${esc(im.cidade)}/${esc(im.uf)} · ${BASE.filter(x => x.imob === im.nome).length} parceiros</div>` + (vs.length ? `<ul class="hist">${vs.slice(0, 5).map(v => `<li><span class="q">${fmtData(v.data)}</span><span><b>${esc(v.gerente)}</b> · ${esc(v.obs)}</span></li>`).join('')}</ul>` : '<div class="semger">Nenhuma visita registrada.</div>') + (escreve() && meu ? `<div style="margin-top:8px"><button class="btn mini" onclick="abrirVisita('${esc(im.nome)}')">Registrar visita</button></div>` : ''); }
+  $('#fAcoes').innerHTML = !escreve() || !meu ? `<span class="sub">${!escreve() ? 'Diretoria: só leitura.' : 'Parceiro de outra carteira: só leitura.'}</span>` : `
+    <button class="btn mini" onclick="abrirForm(POR_ID.get(${id}))">Editar</button>
+    ${souCoord() ? `<button class="btn mini" onclick="trocarGerente1(${id})">Trocar gerente</button>` : ''}
+    ${p.status === 'Pendente de aprovação' ? `<button class="btn mini primario" onclick="setStatus(${id},'Ativo')">Aprovar</button>` : ''}
+    ${p.status === 'Ativo' ? `<button class="btn mini" onclick="setStatus(${id},'Inativo')">Inativar</button>` : `<button class="btn mini" onclick="setStatus(${id},'Ativo')">Ativar</button>`}
+    ${p.status !== 'Bloqueado' ? `${souCoord() ? `<button class="btn mini perigo" onclick="setStatus(${id},'Bloqueado')">Bloquear</button>` : ""}` : ''}
+    ${perfil.tipo === 'admin' ? `<button class="btn mini perigo" onclick="toast('Anonimização (LGPD): apaga nome, telefone, e-mail e CPF; mantém ID, datas e histórico.')">Anonimizar</button>` : ''}`;
+  const o = MUT.obs[id] || [];
+  $('#fObs').innerHTML = o.map(x => `<div class="item">${esc(x.t)}<div class="q">${esc(x.quem)} · ${fmtHora(x.q)}</div></div>`).join('') + (escreve() && meu ? `<textarea id="novaObs" placeholder="Observação interna (só o time vê)"></textarea><div><button class="btn mini" onclick="addObs(${id})">Adicionar</button></div>` : (o.length ? '' : '<div class="sub">Sem observações.</div>'));
+  const h = (MUT.hist[id] || []).map(x => `<li><span class="q">${fmtHora(x.q)}</span><span><b>${esc(x.campo)}</b>: ${esc(x.de)} → ${esc(x.para)} <span class="sub">· ${esc(x.quem)}</span></span></li>`);
+  h.push(`<li><span class="q">${fmtData(p.atualizado)}</span><span><b>gerente</b>: ${esc(pick(GERENTES).nome)} → ${esc(p.gerente) || '(vazio)'} <span class="sub">· transferência registrada</span></span></li>`);
+  h.push(`<li><span class="q">${fmtData(p.criado)}</span><span><b>cadastro</b>: ${esc(p.origem)}</span></li>`);
+  $('#fHist').innerHTML = h.join('');
+  abrirFolha('ficha');
+}
+function setStatus(id, s) { if (s === 'Ativo') { const p = POR_ID.get(id); registrar(p, 'status', p.status, s); mutar(p, { status: s, motivo: '' }); filtrar(); abrirFicha(id); toast('Status: Ativo'); return; } loteAcao('status', id, s); }
+function trocarGerente1(id) { loteAcao('gerente', id); }
+function addObs(id) { const t = limpo($('#novaObs').value); if (!t) return; (MUT.obs[id] ??= []).unshift({ t, quem: quem(), q: new Date().toISOString() }); salvar(); abrirFicha(id); }
+function verLog(id) { const p = POR_ID.get(id); $('#logTitulo').textContent = `Acessos · ${p.nome}`; $('#logLista').innerHTML = LOG.filter(l => l.id === id).map(l => `<li><span class="q">${fmtHora(l.quando)}</span><span>${esc(l.acao)} <span class="sub">· ${esc(l.disp)}</span></span></li>`).join(''); abrirFolha('shLog'); }
+
+/* =============== formulário =============== */
+let formEdit = null;
+function abrirForm(p) {
+  formEdit = p || null; $('#mFormTitulo').textContent = p ? `Editar · ${p.id}` : 'Novo parceiro';
+  $('#nNome').value = p?.nome || ''; $('#nZap').value = p ? fmtTel(p.tel) : ''; $('#nMail').value = p?.email || ''; $('#nCpf').value = ''; $('#nTipo').value = p?.tipo || 'Corretor autônomo'; $('#nCreci').value = p?.creci || ''; $('#nImob').value = p?.imob || '';
+  $('#nUf').value = p?.uf || 'SP'; $('#nCidade').value = p?.cidade || ''; $('#nGer').value = p ? p.gerente : (perfil.tipo === 'gerente' ? perfil.gerente : ''); $('#nGer').disabled = perfil.tipo === 'gerente'; $('#nSt').value = p?.status || 'Ativo'; $('#nMotivo').value = p?.motivo || '';
+  $('#nErro').textContent = ''; abrirFolha('shForm');
+}
+function salvarForm() {
+  const e = $('#nErro'); const nome = limpo($('#nNome').value); if (nome.split(' ').length < 2) return e.textContent = 'Informe nome e sobrenome.';
+  const zd = soDig($('#nZap').value); if (zd.length < 10) return e.textContent = 'WhatsApp com DDD.'; const tel = '55' + zd;
+  const email = limpo($('#nMail').value).toLowerCase(); if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return e.textContent = 'E-mail inválido.';
+  const cpf = $('#nCpf').value; if (cpf && !cpfValido(cpf)) return e.textContent = 'CPF inválido.';
+  const dup = BASE.find(p => (!formEdit || p.id !== formEdit.id) && (p.tel === tel || (email && p.email === email)));
+  if (dup) { e.innerHTML = `Já existe: <button class="idlink" onclick="fecharFolhas();abrirFicha(${dup.id})">${esc(dup.nome)} (${dup.id})</button>. Abra a ficha em vez de criar outro.`; return; }
+  const novo = { nome, tel, email, tipo: $('#nTipo').value, creci: limpo($('#nCreci').value), imob: limpo($('#nImob').value), uf: $('#nUf').value, cidade: limpo($('#nCidade').value), gerente: perfil.tipo === 'gerente' ? perfil.gerente : $('#nGer').value, status: $('#nSt').value, motivo: limpo($('#nMotivo').value) };
+  if (novo.imob && !IMOBS.find(i => i.nome === novo.imob)) { const im = { id: 'I' + (IMOBS.length + 1), nome: novo.imob, cnpj: '', uf: novo.uf, cidade: novo.cidade, dono: null }; IMOBS.push({ ...im, visitas: [] }); MUT.imobs.push(im); atualizarImobLista(); }
+  if (formEdit) { const mud = Object.keys(novo).filter(k => (formEdit[k] ?? '') !== novo[k]); mud.forEach(k => registrar(formEdit, k, formEdit[k], novo[k])); mutar(formEdit, novo); fecharFolhas(); filtrar(); abrirFicha(formEdit.id); toast(mud.length ? 'Alterações gravadas.' : 'Nada mudou.'); }
+  else { const p = { id: BASE.length + 1, ...novo, etapa: 'Novo', origem: 'Pelo gerente', tag: '[Incorporadora]', verificado: false, criado: new Date(), atualizado: new Date(), cpf: cpf ? cpf.replace(/^\d{3}/, '***').replace(/\d{2}$/, '**') : '', acesso: null, vendas: [] }; p.busca = semAcento(`${p.id} ${p.nome} ${p.tel} ${p.email} ${p.creci}`); BASE.unshift(p); POR_ID.set(p.id, p); MUT.novos.push(p); registrar(p, 'cadastro', '', `pelo gerente (${quem()})`); salvar(); fecharFolhas(); filtrar(); desenharGerentes(); toast(`Parceiro ${p.id} gravado.`); abrirFicha(p.id); }
+}
+
+/* =============== dividir entre gerentes (massa, mais de um destino) =============== */
+let divOrigem = null; // null = seleção da lista; nome = carteira de um gerente
+function abrirDividir(origem) {
+  divOrigem = origem ?? null; $('#divTitulo').textContent = divOrigem !== null ? `Redistribuir carteira de ${divOrigem || 'Sem gerente'}` : `Dividir ${selecao.size} selecionados entre gerentes`;
+  $('#divOrigemWrap').hidden = divOrigem === null; $('#divTipo').value = ''; $('#divQtd').value = '';
+  $('#divDestinos').innerHTML = GERENTES.filter(g => g.nome !== divOrigem).map(g => `<label style="display:grid;grid-template-columns:auto 1fr 90px;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" value="${esc(g.nome)}" checked onchange="divPreview()" style="width:20px;height:20px"><span>${esc(g.nome)}<div class="sub">${fmtN(BASE.filter(p => p.gerente === g.nome).length)} hoje</div></span><input type="number" min="0" max="100" placeholder="%" aria-label="Percentual" oninput="divPreview(true)" style="padding:6px 8px"></label>`).join('');
+  divPreview(); abrirFolha('shDividir');
+}
+function divBase() { if (divOrigem === null) return [...selecao.values()]; const t = $('#divTipo').value; let b = BASE.filter(p => p.gerente === divOrigem && p.status === 'Ativo' && (!t || p.tipo === t)); const q = +$('#divQtd').value; return q > 0 ? b.slice(0, q) : b; }
+function divPreview(manual) {
+  const rows = $$('#divDestinos label'); const on = rows.filter(r => r.querySelector('input[type=checkbox]').checked);
+  if (!manual) { on.forEach((r, i) => { r.querySelector('input[type=number]').value = Math.floor(100 / on.length) + (i < 100 % on.length ? 1 : 0); }); rows.filter(r => !on.includes(r)).forEach(r => r.querySelector('input[type=number]').value = ''); }
+  const base = divBase(); const soma = on.reduce((s, r) => s + (+r.querySelector('input[type=number]').value || 0), 0);
+  $('#divPrev').innerHTML = `${fmtN(base.length)} parceiro(s) a transferir · ${on.length} destino(s) · percentuais somam ${soma}%${soma !== 100 ? ' <span class="semger">(precisa dar 100%)</span>' : ''}<br>` + on.map(r => `${esc(r.querySelector('input[type=checkbox]').value)}: ~${Math.round(base.length * (+r.querySelector('input[type=number]').value || 0) / 100)}`).join(' · ');
+}
+function confirmarDividir() {
+  const rows = $$('#divDestinos label').filter(r => r.querySelector('input[type=checkbox]').checked); const pesos = rows.map(r => +r.querySelector('input[type=number]').value || 0); const soma = pesos.reduce((s, x) => s + x, 0);
+  if (!rows.length || soma !== 100) return toast('Escolha os destinos e faça os percentuais somarem 100%.');
+  const base = divBase(); if (!base.length) return toast('Nada a transferir.');
+  // distribuição proporcional: ordena por gerente de destino, respeitando os percentuais
+  let idx = 0; const cotas = pesos.map(p => Math.round(base.length * p / 100)); cotas[cotas.length - 1] = base.length - cotas.slice(0, -1).reduce((s, x) => s + x, 0);
+  const cont = {};
+  rows.forEach((r, i) => { const g = r.querySelector('input[type=checkbox]').value; for (let k = 0; k < cotas[i] && idx < base.length; k++, idx++) { const p = base[idx]; if (p.gerente !== g) { registrar(p, 'gerente', p.gerente || '(vazio)', g); mutar(p, { gerente: g }); cont[g] = (cont[g] || 0) + 1; } } });
+  fecharFolhas(); selecao.clear(); filtrar(); desenharGerentes(); toast('Transferidos: ' + Object.entries(cont).map(([g, n]) => `${n} → ${g.split(' ')[0]}`).join(' · '));
+}
+
+/* =============== gerentes =============== */
+function desenharGerentes() {
+  const grupos = [...GERENTES.map(g => g.nome), ''];
+  $('#gerCards').innerHTML = grupos.map(g => { const ps = BASE.filter(p => p.gerente === g && p.status !== 'Inativo'); const t = TIPOS.map(tp => [tp, ps.filter(p => p.tipo === tp).length]); const gg = GERENTES.find(x => x.nome === g);
+    return `<div class="cartao"><div class="ger"><div class="foto g ${g ? '' : 'sem'}">${g ? iniciais(g) : '?'}</div><div style="min-width:0"><h3>${esc(g) || 'Sem gerente'}</h3><div class="sub">${fmtN(ps.length)} parceiros ativos · ${fmtN(ps.filter(ativo30).length)} acessaram em 30 dias · ${fmtN(ps.filter(p => vendas12(p).length).length)} venderam em 12 meses</div></div></div>
+      <div class="tipos-mini">${t.map(([tp, n]) => `<span>${tp}: <b>${fmtN(n)}</b></span>`).join('')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn mini" onclick="$('#fGer').value='${g ? esc(g) : '__sem'}';aba('parceiros');filtrar()">Ver carteira</button>${souCoord() ? `<button class="btn mini" onclick="abrirDividir('${esc(g)}')">Redistribuir</button>` : ''}${gg ? `<a class="btn mini" href="https://wa.me/${gg.zap}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div></div>`; }).join('');
+}
+
+/* =============== inteligência =============== */
+function desenharInteligencia() {
+  const g = perfil.tipo === 'gerente' ? perfil.gerente : $('#intGer').value; $('#intGer').disabled = perfil.tipo === 'gerente'; $('#intGerCampo').hidden = perfil.tipo === 'gerente'; if (perfil.tipo === 'gerente') $('#intGer').value = g;
+  const ps = BASE.filter(p => (!g || p.gerente === g) && p.status !== 'Inativo');
+  const v12 = ps.flatMap(p => vendas12(p).map(v => ({ ...v, p }))); const vgv = v12.reduce((s, v) => s + v.vgv, 0);
+  const cv = ps.filter(p => vendas12(p).length); const a30 = ps.filter(ativo30).length;
+  $('#intSub').textContent = g ? `Carteira de ${g}` : 'Toda a base';
+  $('#intKpis').innerHTML = `<div class="kpi acento"><div class="rot">Acessaram em 30 dias</div><div class="val">${fmtN(a30)}</div><div class="sub">${ps.length ? Math.round(a30 / ps.length * 100) : 0}% de ${fmtN(ps.length)} parceiros</div></div>
+    <div class="kpi"><div class="rot">VGV 12 meses</div><div class="val">${fmtRk(vgv)}</div><div class="sub">${fmtN(v12.length)} unidades</div></div>
+    <div class="kpi"><div class="rot">Parceiros que venderam</div><div class="val">${fmtN(cv.length)}</div><div class="sub">nos últimos 12 meses</div></div>
+    <div class="kpi"><div class="rot">Média de meses com venda</div><div class="val">${cv.length ? (cv.reduce((s, p) => s + meses12(p), 0) / cv.length).toFixed(1) : '0'}</div><div class="sub">entre quem vendeu (de 12)</div></div>
+    <div class="kpi"><div class="rot">Última venda</div><div class="val" style="font-size:18px">${v12.length ? fmtData(v12.reduce((m, v) => v.data > m ? v.data : m, v12[0].data)) : '—'}</div><div class="sub">no recorte</div></div>`;
+  const meses = []; for (let i = 11; i >= 0; i--) { const d = new Date(HOJE.getFullYear(), HOJE.getMonth() - i, 1); meses.push({ k: ymKey(d), rot: d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''), n: 0 }); }
+  v12.forEach(v => { const m = meses.find(x => x.k === ymKey(v.data)); if (m) m.n++; }); const max = Math.max(1, ...meses.map(m => m.n));
+  $('#intBarras').innerHTML = meses.map(m => `<div class="b" style="height:${Math.round(m.n / max * 100)}%" title="${m.rot}: ${m.n}"><span>${m.n}</span></div>`).join(''); $('#intBarrasRot').innerHTML = meses.map(m => `<span>${m.rot}</span>`).join('');
+  const rank = [...cv].sort((a, b) => vgv12(b) - vgv12(a)).slice(0, 25);
+  $('#intRank').innerHTML = `<thead><tr><th>Parceiro</th><th>VGV 12m</th><th>Meses</th><th>Última venda</th><th>Un.</th><th>Gerente</th><th>Imobiliária</th><th>Último acesso</th></tr></thead><tbody>${rank.map(p => `<tr><td><button class="idlink" onclick="abrirFicha(${p.id})">${esc(p.nome)}</button></td><td class="num">${fmtRk(vgv12(p))}</td><td class="num">${meses12(p)}</td><td class="num">${fmtData(ultimaVenda(p))}</td><td class="num">${vendas12(p).length}</td><td>${esc(p.gerente) || '—'}</td><td>${esc(p.imob) || 'autônomo'}</td><td>${p.acesso ? fmtData(p.acesso.ultimo) : '<span class="semcad">Sem cadastro</span>'}</td></tr>`).join('')}</tbody>`;
+}
+
+/* =============== imobiliárias e visitas =============== */
+function desenharImobs() {
+  const q = semAcento($('#imobBusca').value); const lista = IMOBS.filter(i => !q || semAcento(i.nome).includes(q)).map(i => ({ i, n: BASE.filter(p => p.imob === i.nome && noEscopo(p)).length })).filter(x => perfil.tipo !== 'gerente' || x.n > 0).sort((a, b) => b.n - a.n);
+  $('#imobSub').textContent = perfil.tipo === 'gerente' ? `${lista.length} imobiliárias com parceiros da sua carteira · registre aqui a visita que fez` : `${IMOBS.length} imobiliárias · a última visita do gerente responsável aparece em cada uma`;
+  $('#imobs').innerHTML = lista.map(({ i, n }) => { const v = ultimaVisitaImob(i); return `<div class="cartao"><h3>${esc(i.nome)}</h3><div class="sub">${esc(i.cidade)}/${esc(i.uf)}${i.cnpj ? ' · ' + i.cnpj : ''} · ${fmtN(n)} parceiros${i.dono ? ' · dono: ' + esc(i.dono) : ''}</div>
+    <div style="margin-top:6px;font-size:13px">Última visita: ${v ? `<b>${fmtData(v.data)}</b> <span class="sub">(${relativo(v.data)}) · ${esc(v.gerente)}</span>` : '<span class="semger">nunca visitada</span>'}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn mini" onclick="$('#fImob').value='${esc(i.nome)}';aba('parceiros');filtrar()">Ver parceiros</button>${escreve() ? `<button class="btn mini" onclick="abrirVisita('${esc(i.nome)}')">Registrar visita</button>` : ''}${i.visitas.length ? `<button class="btn mini" onclick="verVisitas('${esc(i.nome)}')">${i.visitas.length} visita(s)</button>` : ''}</div></div>`; }).join('');
+}
+let imobEdit = null;
+function abrirImob() { imobEdit = null; $('#iNome').value = ''; $('#iCnpj').value = ''; $('#iUf').value = 'SP'; $('#iCidade').value = ''; $('#iErro').textContent = ''; abrirFolha('shImob'); }
+function salvarImob() { const nome = limpo($('#iNome').value); if (!nome) return $('#iErro').textContent = 'Informe o nome.'; if (IMOBS.find(i => semAcento(i.nome) === semAcento(nome))) return $('#iErro').textContent = 'Já existe uma imobiliária com esse nome.'; const im = { id: 'I' + (IMOBS.length + 1), nome, cnpj: limpo($('#iCnpj').value), uf: $('#iUf').value, cidade: limpo($('#iCidade').value), dono: null }; IMOBS.push({ ...im, visitas: [] }); MUT.imobs.push(im); salvar(); atualizarImobLista(); fecharFolhas(); desenharImobs(); toast('Imobiliária gravada.'); }
+let visImob = '';
+function abrirVisita(nome) { visImob = nome; $('#visTitulo').textContent = `Registrar visita · ${nome}`; $('#visData').value = HOJE.toISOString().slice(0, 10); $('#visGer').value = perfil.tipo === 'gerente' ? perfil.gerente : GERENTES[0].nome; $('#visGer').disabled = perfil.tipo === 'gerente'; $('#visObs').value = ''; abrirFolha('shVisita'); }
+function salvarVisita() { const im = IMOBS.find(i => i.nome === visImob); if (!im || !$('#visData').value) return; const v = { data: new Date($('#visData').value + 'T12:00:00'), gerente: $('#visGer').value, obs: limpo($('#visObs').value) || 'Visita registrada' }; im.visitas.push(v); im.visitas.sort((a, b) => a.data - b.data); (MUT.visitas[im.nome] ??= []).push(v); salvar(); fecharFolhas(); desenharImobs(); desenharLista(); if (fichaId && imobDe(POR_ID.get(fichaId))?.nome === im.nome) abrirFicha(fichaId); toast(`Visita a ${im.nome} registrada.`); }
+function verVisitas(nome) { const im = IMOBS.find(i => i.nome === nome); $('#logTitulo').textContent = `Visitas · ${nome}`; $('#logLista').innerHTML = [...im.visitas].reverse().map(v => `<li><span class="q">${fmtData(v.data)}</span><span><b>${esc(v.gerente)}</b> · ${esc(v.obs)}</span></li>`).join(''); abrirFolha('shLog'); }
+
+/* =============== acessos (administrador) =============== */
+let acPagina = 1;
+function acFiltrado() { const a = $('#acAcao').value, d = $('#acDisp').value, dias = +$('#acDias').value, q = semAcento($('#acBusca').value); const lim = diasAtras(dias); return LOG.filter(l => l.quando >= lim && (!a || l.acao === a) && (!d || l.disp === d) && (!q || semAcento(POR_ID.get(l.id)?.nome || '').includes(q) || String(l.id) === q)); }
+function desenharAcessos() {
+  if (perfil.tipo !== 'admin') return; const ls = acFiltrado(); const unicos = new Set(ls.map(l => l.id)).size; const cel = ls.filter(l => l.disp === 'celular').length;
+  $('#acKpis').innerHTML = `<div class="kpi acento"><div class="rot">Ações no período</div><div class="val">${fmtN(ls.length)}</div></div><div class="kpi"><div class="rot">Parceiros distintos</div><div class="val">${fmtN(unicos)}</div></div><div class="kpi"><div class="rot">Pelo celular</div><div class="val">${ls.length ? Math.round(cel / ls.length * 100) : 0}%</div></div><div class="kpi"><div class="rot">Ação mais comum</div><div class="val" style="font-size:16px">${esc((Object.entries(ls.reduce((m, l) => (m[l.acao] = (m[l.acao] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1])[0] || ['—'])[0])}</div></div>`;
+  const dias = []; for (let i = 29; i >= 0; i--) dias.push({ d: diasAtras(i), n: 0 }); LOG.forEach(l => { const i = 29 - Math.round((HOJE - l.quando) / 864e5); if (i >= 0 && i < 30) dias[i].n++; }); const max = Math.max(1, ...dias.map(x => x.n));
+  $('#acBarras').innerHTML = dias.map(x => `<div class="b v" style="height:${Math.round(x.n / max * 100)}%" title="${fmtData(x.d)}: ${x.n}"></div>`).join(''); $('#acBarrasRot').innerHTML = dias.map((x, i) => `<span>${i % 5 === 0 ? x.d.getDate() : ''}</span>`).join('');
+  const pp = 50, max2 = Math.max(1, Math.ceil(ls.length / pp)); acPagina = Math.min(acPagina, max2); const fatia = ls.slice((acPagina - 1) * pp, acPagina * pp);
+  $('#acTotal').textContent = `${fmtN(ls.length)} registros`; $('#acInfo').textContent = `página ${acPagina} de ${max2}`;
+  $('#acTab').innerHTML = `<thead><tr><th>Quando</th><th>Parceiro</th><th>Ação</th><th>Dispositivo</th><th>Gerente</th><th>Imobiliária</th></tr></thead><tbody>${fatia.map(l => { const p = POR_ID.get(l.id) || {}; return `<tr><td class="num">${fmtHora(l.quando)}</td><td><button class="idlink" onclick="abrirFicha(${l.id})">${esc(p.nome || l.id)}</button></td><td>${esc(l.acao)}</td><td>${esc(l.disp)}</td><td>${esc(p.gerente) || '—'}</td><td>${esc(p.imob) || '—'}</td></tr>`; }).join('')}</tbody>`;
+}
+function acPag(d) { acPagina = Math.max(1, acPagina + d); desenharAcessos(); }
+function exportarAcessos() { const ls = acFiltrado(); baixar(`acessos-parcerias-${HOJE.toISOString().slice(0, 10)}.csv`, '﻿' + ['Quando;Parceiro;ID;Ação;Dispositivo;Gerente', ...ls.map(l => { const p = POR_ID.get(l.id) || {}; return [fmtHora(l.quando), p.nome, l.id, l.acao, l.disp, p.gerente].map(x => `"${x ?? ''}"`).join(';'); })].join('\r\n')); toast(`Exportados ${fmtN(ls.length)} registros.`); }
+
+/* =============== duplicados e mais =============== */
+function desenharDups() { $('#dups').innerHTML = DUPS.map((d, i) => { const docs = d.ids.map(id => POR_ID.get(id)); const vivos = docs.filter(p => p.status !== 'Inativo'); return `<div class="dup"><div class="motivo">Possível duplicidade · ${d.motivo}${vivos.length < 2 ? ' · <span style="color:var(--ok)">resolvido</span>' : ''}</div>${docs.map(p => `<div class="linha"><span><b>${esc(p.nome)}</b> <span class="mono">${p.id}</span><div class="sub">${fmtTel(p.tel)} ${p.email ? '· ' + esc(p.email) : ''} · ${esc(p.gerente) || 'sem gerente'} · ${esc(p.status)} · ${fmtData(p.criado)}</div></span>${vivos.length > 1 && p.status !== 'Inativo' && escreve() ? `<button class="btn mini" onclick="manterEste(${p.id},${i})">Manter este</button>` : ''}</div>`).join('')}</div>`; }).join(''); }
+function manterEste(id, i) { let n = 0; for (const o of DUPS[i].ids.filter(x => x !== id)) { const p = POR_ID.get(o); if (p.status !== 'Inativo') { registrar(p, 'status', p.status, 'Inativo'); mutar(p, { status: 'Inativo', motivo: 'duplicado de ' + id }); n++; } } desenharDups(); filtrar(); toast(`${n} cadastro(s) inativados como duplicados de ${id}.`); }
+function desenharMais() {
+  const it = [];
+  if (perfil.tipo === 'admin') it.push(`<div class="cartao"><h3>Acessos internos</h3><div class="sub">Criar, redefinir senha e remover acessos ao painel</div><button class="btn mini" style="margin-top:8px" onclick="aba('contas')">Abrir</button></div>`);
+  if (perfil.tipo === 'admin') it.push(`<div class="cartao"><h3>Acessos ao app</h3><div class="sub">Log completo de uso do app (administrador)</div><button class="btn mini" style="margin-top:8px" onclick="aba('acessos')">Abrir</button></div>`);
+  if (temAba('duplicados')) it.push(`<div class="cartao"><h3>Duplicados</h3><div class="sub">${DUPS.length} grupos apontados pela migração</div><button class="btn mini" style="margin-top:8px" onclick="aba('duplicados')">Abrir</button></div>`);
+  it.push(`<div class="cartao"><h3>[Incorporadora] Parcerias (visão do parceiro)</h3><div class="sub">O app que o parceiro usa</div><button class="btn mini" style="margin-top:8px" onclick="irPara('parceiro')">Abrir</button></div>`);
+  it.push(`<div class="cartao"><h3>Tema</h3><div class="sub">Claro ou escuro</div><button class="btn mini" style="margin-top:8px" onclick="alternarTema()">Alternar</button></div>`);
+  it.push(`<div class="cartao"><h3>Sair</h3><div class="sub">${MUT.sessao ? esc(MUT.sessao.email) : ''}</div><button class="btn mini" style="margin-top:8px" onclick="sairInterno()">Sair do painel</button></div>`);
+  it.push(`<div class="cartao"><h3>Reiniciar demonstração</h3><div class="sub">Apaga o que foi feito neste navegador</div><button class="btn mini perigo" style="margin-top:8px" onclick="reiniciar(this)">Reiniciar</button></div>`);
+  $('#maisLista').innerHTML = it.join('');
+}
+
+/* =============== lado do parceiro =============== */
+const AVISOS = []; // zerado (ADR-005): o time de parcerias publica os avisos
+const avisosNaoLidos = () => AVISOS.filter(a => !MUT.lidos.includes(a.id)).length;
+const parceiroLogado = () => MUT.logado ? POR_ID.get(MUT.logado) : null;
+let produtoPre = null;
+function agendarPara(pr) { produtoPre = pr; abaApp('agendar'); }
+/* área de trabalho do parceiro (ADR-006) */
+let filtroMat = '';
+const matLista = () => PRODUTOS.filter(pr => !filtroMat || semAcento(pr + ' ' + areaDe(pr)).includes(semAcento(filtroMat.trim())));
+function buscarEmp() { filtroMat = $('#buscaEmp').value; abaApp('materiais'); }
+const ICO = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ATALHOS = [
+  ['materiais', 'Materiais de venda', 'Tabela, espelho, book e imagens de cada empreendimento.', ICO('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/>')],
+  ['agendar', 'Agendar visita', 'Leve seu cliente ao stand; o time confirma pelo WhatsApp.', ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')],
+  ['negocios', 'Meus negócios', 'Visitas, propostas e vendas, etapa por etapa.', ICO('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')],
+  ['divulgar', 'Divulgar com meu contato', 'Texto pronto do empreendimento com o seu nome e WhatsApp.', ICO('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/>')],
+  ['avisos', 'Avisos e eventos', 'Comunicados, treinamentos e agenda dos stands.', ICO('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>')],
+  ['gerente', 'Falar com meu gerente', 'Dúvidas sobre visita, proposta ou negociação.', ICO('<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/>')]
+];
+const JORNADA = [
+  ['Visita agendada', 'Você agenda pelo app e leva o cliente ao stand.'],
+  ['Proposta enviada', 'Você manda a proposta do cliente ao seu gerente.'],
+  ['Proposta aprovada', 'A [Incorporadora] analisa e aprova as condições.'],
+  ['Contrato assinado', 'Cliente e [Incorporadora] assinam; a venda é sua.'],
+  ['Comissão liberada', 'O financeiro valida e libera o pagamento.']
+];
+function atalho(k) {
+  const p = parceiroLogado(); if (!p) return;
+  if (k === 'divulgar') return divulgar(PRODUTOS[0]);
+  if (k === 'gerente') { const g = GERENTES.find(x => x.nome === p.gerente); if (!g || !g.zap) return toast('Seu gerente ainda não tem WhatsApp cadastrado. O time de parcerias avisa quando tiver.'); registrarAcesso(p, 'Falou com o gerente'); window.open(`https://wa.me/${g.zap}`, '_blank', 'noopener'); return; }
+  abaApp(k);
+}
+function divulgar(pr) {
+  const p = parceiroLogado(); if (!p) return;
+  const txt = `${pr} · [Incorporadora]\n${areaDe(pr)}\n[Descrição curta do empreendimento]\n\nFale comigo: ${p.nome}${p.tel ? ' · WhatsApp ' + fmtTel(p.tel) : ''}${p.creci ? ' · CRECI ' + p.creci : ''}`;
+  const ok = () => toast('Texto copiado com o seu contato. Cole no WhatsApp ou nas redes.'), falha = () => toast('Não deu para copiar aqui. Use um navegador atualizado.');
+  try { navigator.clipboard.writeText(txt).then(ok, falha); } catch (e) { falha(); }
+  registrarAcesso(p, 'Divulgou empreendimento');
+}
+const CARR_SEG = 6; let carrTimer = null, carrIdx = 0, carrPausado = false;
+function carrossel(dir) { const t = $('#carrTrilho'); if (!t) return; const n = t.children.length; const i = (Math.round(t.scrollLeft / Math.max(1, t.clientWidth)) + dir + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
+function carrPos() { const t = $('#carrTrilho'); if (!t) return; const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); const pos = $('#carrPos'); if (pos) pos.textContent = `${i + 1} de ${t.children.length}`; if (i !== carrIdx) { carrIdx = i; carrIniciar(); } $$('#carrPontos span').forEach((d, k) => { if (k === i && !d.classList.contains('on')) { d.classList.add('on'); } else if (k !== i) d.classList.remove('on'); }); }
+function carrIniciar() { clearInterval(carrTimer); carrTimer = null; if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; carrTimer = setInterval(() => { const t = $('#carrTrilho'); if (!t) { clearInterval(carrTimer); carrTimer = null; return; } if (document.hidden || carrPausado) return; carrossel(1); }, CARR_SEG * 1000); }
+function carrEventos() { const c = $('#carrTrilho')?.closest('.carrossel'); if (!c || c.dataset.pronto) return; c.dataset.pronto = '1'; const pausa = v => { carrPausado = v; c.classList.toggle('pausado', v); }; c.addEventListener('mouseenter', () => pausa(true)); c.addEventListener('mouseleave', () => pausa(false)); c.addEventListener('touchstart', () => pausa(true), { passive: true }); c.addEventListener('touchend', () => setTimeout(() => pausa(false), 1500), { passive: true }); c.addEventListener('focusin', () => pausa(true)); c.addEventListener('focusout', () => pausa(false)); }
+function mostrarApp() { const p = parceiroLogado(); $('#c-login').hidden = !!p; $('#c-cadastro').hidden = true; $('#c-area').hidden = !p; $('#gerFlut').hidden = !p; pintarTopo(); if (p) abaApp(abaC); desenharNav(); }
+const saudacao = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
+/* capa de produto: foto quando existe, senão a sigla sobre o gradiente da marca */
+const tagDe = pr => { const i = PRODUTOS.indexOf(pr); return i === 0 ? 'Lançamento' : i >= 1 && i <= 4 ? 'Em obras' : 'Breve lançamento'; }, areaDe = pr => '[Bairro] · [Cidade]', diasMat = i => i === 0 ? 1 : 2 + ((i * 7) % 20), capaProduto = (pr, alta) => { const tag = tagDe(pr); const sigla = 'E' + (PRODUTOS.indexOf(pr) + 1); return `<div class="capa ${alta ? 'alta' : ''}"><span class="tag">${tag}</span><span class="sigla">${esc(sigla)}</span><div class="rot"><b>${esc(pr)}</b><span>${areaDe(pr)}</span></div></div>`; };
+function registrarAcesso(p, acao) { const l = { quando: new Date(), id: p.id, acao, disp: mobile() ? 'celular' : 'computador' }; LOG.unshift(l); MUT.log.push(l); if (!p.acesso) { p.acesso = { ultimo: l.quando, total: 1, dispositivo: l.disp, desde: l.quando }; } else { p.acesso = { ...p.acesso, ultimo: l.quando, total: p.acesso.total + 1, dispositivo: l.disp }; } MUT.p[p.id] = { ...(MUT.p[p.id] || {}), acesso: p.acesso }; salvar(); }
+/* =============== acesso: contas de teste, hash e sessão =============== */
+// SHA-256 sem biblioteca (texto em UTF-8). A senha nunca fica em texto claro no arquivo: só o hash de "e-mail:senha".
+function sha256(texto) {
+  let ascii = unescape(encodeURIComponent(texto));
+  const rr = (v, n) => (v >>> n) | (v << (32 - n)); const maxWord = 2 ** 32; let i, j, r = '';
+  const words = [], bits = ascii.length * 8; const hash = [], k = []; let pc = 0; const comp = {};
+  for (let c = 2; pc < 64; c++) { if (!comp[c]) { for (i = 0; i < 313; i += c) comp[i] = c; hash[pc] = (Math.pow(c, .5) * maxWord) | 0; k[pc++] = (Math.pow(c, 1 / 3) * maxWord) | 0; } }
+  ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  words[words.length] = (bits / maxWord) | 0; words[words.length] = bits;
+  let h = hash.slice(0, 8);
+  for (j = 0; j < words.length;) { const w = words.slice(j, j += 16); const old = h; h = h.slice(0, 8);
+    for (i = 0; i < 64; i++) { const w15 = w[i - 15], w2 = w[i - 2], a = h[0], e = h[4];
+      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ (~e & h[6])) + k[i] + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h); h[4] = (h[4] + t1) | 0; }
+    for (i = 0; i < 8; i++) h[i] = (h[i] + old[i]) | 0; }
+  for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { const b = (h[i] >> (j * 8)) & 255; r += (b < 16 ? '0' : '') + b.toString(16); }
+  return r;
+}
+const hashSenha = (email, senha) => sha256(email.trim().toLowerCase() + ':' + senha);
+// Contas de teste. Senhas antigas invalidadas em 26/11/2026 (ADR-003). Hash vazio = no ambiente de teste, o primeiro acesso define a senha (ADR-004); publicado, a conta fica bloqueada até o administrador gravar o hash com prototipo/definir_senhas.py. No produto, isto vira o Firebase Auth.
+const CONTAS_BASE = [
+  { email: 'admin', nome: 'Administrador', perfil: 'admin', hash: '32c48f80037f37e663c9d60db7abaa8d44b3c2e30ea8149d870861a78a2b518d' }, // login único do teste online (27/11/2026): senha definida pelo administrador; aqui só o hash
+  { email: 'administrador@teste.com.br', nome: 'Administrador (teste)', perfil: 'admin', hash: '' },
+  { email: 'diretorparcerias@teste.com.br', nome: 'Diretor de parcerias (teste)', perfil: 'dir', hash: '' },
+  { email: 'gerenteparcerias@teste.com.br', nome: 'Gerente de parcerias (teste)', perfil: 'ger:[Gerente 1]', hash: '' },
+  { email: 'parceiro@teste.com.br', nome: 'Parceiro (teste)', perfil: 'parceiro', hash: '' }
+];
+const rotuloPerfil = pf => pf === 'parceiro' ? 'Parceiro' : (PERFIS.find(x => x[0] === pf) || ['', pf])[1];
+const contas = () => [...CONTAS_BASE.filter(c => !MUT.removidas.includes(c.email)), ...MUT.contas];
+const contaPor = email => contas().find(c => c.email === email);
+function gravarConta(c) { MUT.contas = MUT.contas.filter(x => x.email !== c.email); if (CONTAS_BASE.some(x => x.email === c.email) && !MUT.removidas.includes(c.email)) MUT.removidas.push(c.email); MUT.contas.push(c); salvar(); }
+function contaParceiroTeste() { return criarParceiroTeste(); }
+/* Ambiente de teste (ADR-004): só quando a página roda nesta máquina (localhost, 127.0.0.1, *.localhost, *.test ou arquivo).
+   Nele, conta de teste sem senha (hash vazio) pede "primeiro acesso": quem digita define a senha, que vira hash no localStorage
+   deste navegador e nunca vai para arquivo. Publicada em qualquer outro endereço, conta sem senha continua bloqueada. */
+const AMBIENTE_TESTE = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$|\.test$/.test(location.hostname);
+document.getElementById("ambTeste").hidden = !AMBIENTE_TESTE; document.documentElement.classList.toggle("teste", AMBIENTE_TESTE);
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("pronto"))); let prontoT; addEventListener("resize", () => { const h = document.documentElement; h.classList.remove("pronto"); clearTimeout(prontoT); prontoT = setTimeout(() => h.classList.add("pronto"), 300); }); // só anima as folhas depois do primeiro leiaute: sem isto, no celular elas cruzavam a tela ao carregar (vinham da posição de mesa)
+let primeiroAcesso = null;
+/* ambiente de teste: "Esqueci minha senha" apaga a senha criada para aquele login de teste; o próximo acesso pede uma nova. Publicado, segue a mensagem do produto. */
+function esqueciSenha() {
+  const u = limpo($('#lgUser').value).toLowerCase(), erro = $('#lgErro');
+  if (!AMBIENTE_TESTE) { toast('Enviamos um link por e-mail ou WhatsApp para redefinir a senha.'); return; }
+  if (!CONTAS_BASE.some(c => c.email === u) && !MUT.contas.some(c => c.email === u && c.livre)) { erro.textContent = 'Digite acima o e-mail de teste cuja senha você quer apagar.'; $('#lgUser').focus(); return; }
+  MUT.contas = MUT.contas.filter(c => c.email !== u || (!c.livre && !CONTAS_BASE.some(b => b.email === u))); MUT.removidas = MUT.removidas.filter(e => e !== u); salvar();
+  cancelarPrimeiroAcesso(); $('#lgSenha').value = ''; erro.textContent = ''; $('#lgSenha').focus();
+  toast('Senha apagada. Digite uma senha nova e clique em Entrar para criar.');
+}
+function cancelarPrimeiroAcesso() { primeiroAcesso = null; $('#lgPrimeiro').hidden = true; $('#lgSenha2').value = ''; $('#lgEntrar').textContent = 'Entrar'; }
+function entrar() {
+  const u = limpo($('#lgUser').value).toLowerCase(), sn = $('#lgSenha').value, erro = $('#lgErro'); erro.textContent = '';
+  if (!u || !sn) { erro.textContent = 'Informe e-mail e senha.'; return; }
+  let c = contaPor(u);
+  if (primeiroAcesso && primeiroAcesso !== u) cancelarPrimeiroAcesso();
+  if (!c && AMBIENTE_TESTE) { // ambiente de teste: qualquer e-mail vira um acesso de administrador, só neste navegador (o administrador entra com o próprio e-mail)
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u)) { erro.textContent = 'Confira o e-mail.'; $('#lgUser').focus(); return; }
+    c = { email: u, nome: u.split('@')[0], perfil: 'admin', hash: '', livre: true }; }
+  if (c && !c.hash && AMBIENTE_TESTE) {
+    if (sn.length < 8 || !/[a-z]/i.test(sn) || !/\d/.test(sn)) { erro.textContent = 'Primeiro acesso: crie uma senha com 8 ou mais caracteres, com letras e números.'; $('#lgSenha').focus(); return; }
+    if (primeiroAcesso !== u) { primeiroAcesso = u; $('#lgPrimeiro').hidden = false; $('#lgEntrar').textContent = 'Definir senha e entrar'; $('#lgSenha2').focus(); return; }
+    if (sn.length < 8 || !/[a-z]/i.test(sn) || !/\d/.test(sn)) { erro.textContent = 'Use 8 ou mais caracteres, com letras e números.'; return; }
+    if ($('#lgSenha2').value !== sn) { erro.textContent = 'As duas senhas não conferem.'; $('#lgSenha2').value = ''; $('#lgSenha2').focus(); return; }
+    c = { ...c, hash: hashSenha(u, sn), criado: new Date() }; gravarConta(c); cancelarPrimeiroAcesso();
+  }
+  if (!c || !c.hash || c.hash !== hashSenha(u, sn)) { erro.textContent = AMBIENTE_TESTE ? 'Senha não confere. Esqueceu? Clique em "Esqueci minha senha" para criar outra.' : 'E-mail ou senha não conferem.'; $('#lgSenha').value = ''; $('#lgSenha').focus(); return; }
+  MUT.manter = $('#lgManter').checked; $('#lgSenha').value = '';
+  if (c.perfil === 'parceiro') { const p = BASE.find(x => x.email === u) || contaParceiroTeste(); entrarComo(p); return; }
+  MUT.sessao = { email: c.email, nome: c.nome, perfil: c.perfil }; salvar();
+  abaAtual = 'parceiros'; irPara('painel'); toast(`${saudacao()}, ${c.nome.split(' ')[0]}.`);
+}
+function sairInterno() { fecharFolhas(); MUT.sessao = null; salvar(); irPara('parceiro'); toast('Você saiu.'); }
+/* acessos internos: o administrador cria, redefine a senha e remove */
+let contaEmEdicao = null, remocaoPedida = null;
+function desenharContas() {
+  const el = $('#contasLista'); if (!el) return; const eu = MUT.sessao ? MUT.sessao.email : '';
+  const lista = contas().filter(c => c.perfil !== 'parceiro').sort((a, b) => a.nome.localeCompare(b.nome));
+  el.innerHTML = lista.map(c => `<div class="cartao"><div class="ger"><div class="foto g">${iniciais(c.nome)}</div><div style="min-width:0"><b>${esc(c.nome)}</b>${c.email === eu ? ' <span class="chip ativo">você</span>' : ''}<div class="sub" style="overflow-wrap:anywhere">${esc(c.email)}</div></div></div>
+    <div class="sub" style="margin-top:8px">${esc(rotuloPerfil(c.perfil))} · ${c.criado ? 'criado em ' + fmtData(c.criado) : 'conta de teste'}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn mini" onclick="abrirConta('${c.email}')">Redefinir senha</button>${c.email === eu ? '' : `<button class="btn mini perigo" onclick="removerConta('${c.email}', this)">Remover acesso</button>`}</div></div>`).join('')
+    + `<div class="cartao" style="background:var(--card2)"><h3>Como funciona</h3><div class="sub" style="margin-top:6px">Parceiros não entram aqui: eles se cadastram pelo app e o gerente aprova. No beta, os acessos criados ficam só neste navegador e a senha inicial é definida por você; no produto, o acesso fica no Firebase Auth e a pessoa recebe o convite por e-mail para criar a própria senha.</div></div>`;
+  $('#contasTotal').textContent = `${lista.length} ${lista.length === 1 ? 'acesso interno' : 'acessos internos'}`;
+}
+function abrirConta(email) {
+  contaEmEdicao = email ? contaPor(email) : null; $('#ctErro').textContent = ''; $('#ctSenha').value = ''; $('#ctSenha2').value = '';
+  $('#ctTitulo').textContent = contaEmEdicao ? 'Redefinir senha' : 'Novo acesso interno';
+  $('#ctNome').value = contaEmEdicao ? contaEmEdicao.nome : ''; $('#ctEmail').value = contaEmEdicao ? contaEmEdicao.email : ''; $('#ctNome').disabled = $('#ctEmail').disabled = !!contaEmEdicao;
+  $('#ctPerfil').innerHTML = PERFIS.map(p => `<option value="${p[0]}">${p[1]}</option>`).join(''); $('#ctPerfil').value = contaEmEdicao ? contaEmEdicao.perfil : 'dir'; $('#ctPerfilCampo').hidden = !!contaEmEdicao;
+  abrirFolha('shConta'); setTimeout(() => (contaEmEdicao ? $('#ctSenha') : $('#ctNome')).focus(), 250);
+}
+function salvarConta() {
+  const nome = limpo($('#ctNome').value), email = limpo($('#ctEmail').value).toLowerCase(), pf = $('#ctPerfil').value, s1 = $('#ctSenha').value, s2 = $('#ctSenha2').value, erro = $('#ctErro');
+  if (!contaEmEdicao && nome.split(' ').length < 2) return erro.textContent = 'Informe nome e sobrenome.';
+  if (!contaEmEdicao && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro.textContent = 'Informe um e-mail válido.';
+  if (!contaEmEdicao && contaPor(email)) return erro.textContent = 'Já existe um acesso com este e-mail.';
+  if (s1.length < 6) return erro.textContent = 'A senha precisa ter ao menos 6 caracteres.';
+  if (s1 !== s2) return erro.textContent = 'As senhas não conferem.';
+  const c = contaEmEdicao ? { ...contaEmEdicao, hash: hashSenha(contaEmEdicao.email, s1) } : { email, nome, perfil: pf, hash: hashSenha(email, s1), criado: new Date() };
+  gravarConta(c); fecharFolhas(); desenharContas(); toast(contaEmEdicao ? `Senha de ${c.nome.split(' ')[0]} redefinida.` : `Acesso criado para ${c.nome.split(' ')[0]} (${rotuloPerfil(pf)}).`);
+}
+function removerConta(email, bt) {
+  if (remocaoPedida !== email) { remocaoPedida = email; bt.textContent = 'Toque de novo para confirmar'; setTimeout(() => { if (remocaoPedida === email) { remocaoPedida = null; bt.textContent = 'Remover acesso'; } }, 4000); return; }
+  remocaoPedida = null; const c = contaPor(email); if (!c) return;
+  if (MUT.contas.some(x => x.email === email)) MUT.contas = MUT.contas.filter(x => x.email !== email); else MUT.removidas.push(email);
+  salvar(); desenharContas(); toast(`Acesso de ${c.nome.split(' ')[0]} removido.`);
+}
+function entrarComo(p) { MUT.logado = p.id; registrarAcesso(p, 'Entrou'); abaC = 'inicio'; mostrarApp(); toast(`${saudacao()}, ${p.nome.split(' ')[0]}.`); }
+function sair() { MUT.logado = null; salvar(); mostrarApp(); }
+if (MUT.manter === false) { MUT.logado = null; MUT.sessao = null; }   // "manter conectado" desmarcado: a sessão não sobrevive a fechar o app
+function abaApp(k) { abaC = k; clearInterval(carrTimer); carrTimer = null; carrPausado = false; const p = parceiroLogado(); if (!p) return; $$('#cNav button').forEach(b => b.setAttribute('aria-selected', false)); desenharNav(); const c = $('#cConteudo'); const g = GERENTES.find(x => x.nome === p.gerente); 
+  const gf = $('#gerFlut'); gf.hidden = false; gf.innerHTML = g ? `<div class="foto g">${iniciais(g.nome)}</div><div class="gtxt"><div class="eyebrow">Seu gerente de parcerias</div><b>${esc(g.nome)}</b><div class="sub">${fmtTel(g.zap)}</div></div>${g.zap ? `<a class="zap" href="https://wa.me/${g.zap}?text=${encodeURIComponent('Olá ' + g.nome.split(' ')[0] + ', sou ' + p.nome + ' (parceiro [Incorporadora]).')}" target="_blank" rel="noopener" aria-label="Falar com ${esc(g.nome.split(' ')[0])} no WhatsApp" onclick="registrarAcesso(POR_ID.get(${p.id}),'Falou com o gerente')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>WhatsApp</span></a>` : ''}` : `<div class="foto g">?</div><div class="gtxt"><div class="eyebrow">Seu gerente de parcerias</div><b>A definir</b><div class="sub">em breve</div></div>`;
+  if (k === 'inicio') { const uv = ultimaVenda(p); const prods = PRODUTOS; const hoje0 = new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate()); const prox = MUT.agend.filter(a => a.pid === p.id && a.data >= hoje0).sort((a, b) => a.data - b.data).slice(0, 2); c.innerHTML = `<div class="cab"><div><div class="eyebrow">${saudacao()}</div><h1 class="ola">${esc(p.nome.split(' ')[0])}</h1><p class="sub-ola">Qual é o próximo passo do seu atendimento?</p></div>${p.status === 'Pendente de aprovação' ? '<span class="chip pendente">cadastro em aprovação</span>' : ''}</div><div class="c-grid c-uma"><div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="busca-emp"><div><div class="eyebrow" style="color:#FF8A5B">Empreendimentos [Incorporadora]</div><h2>Encontre o imóvel <em>e siga com o seu cliente.</em></h2></div><form class="busca-form" onsubmit="buscarEmp();return false"><label for="buscaEmp" class="sr-only">Empreendimento ou bairro</label><input id="buscaEmp" type="search" placeholder="Nome ou bairro" autocomplete="off"><button class="btn bronze">Buscar</button></form></div>
+      <div class="atalhos">${ATALHOS.map(a => `<button type="button" class="atalho" onclick="atalho('${a[0]}')"><div class="ic">${a[3]}</div><b>${a[1]}</b><span>${a[2]}</span></button>`).join('')}</div>
+      <div class="carrossel"><div class="cab" style="margin-bottom:8px;align-items:center"><h3>Empreendimentos</h3><span class="sub" id="carrPos">1 de ${prods.length}</span></div><div class="carr-area"><button type="button" class="seta esq" aria-label="Anterior" onclick="carrossel(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="seta dir" aria-label="Próximo" onclick="carrossel(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button><div class="trilho" id="carrTrilho" onscroll="carrPos()">${prods.map((pr, i) => `<article class="slide" aria-label="${esc(pr)}">${capaProduto(pr, true)}<div class="txt">${i === 0 ? '<b>Tabela e book do ' + esc(pr) + ' atualizados</b><div class="sub">[Descrição curta do empreendimento]. Leve seu cliente para conhecer o decorado.</div>' : `<b>Tabela, espelho e book atualizados ${relativo(diasAtras(diasMat(i)))}</b>`}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><button class="btn bronze mini" onclick="abaApp('materiais')">Ver materiais</button><button class="btn mini" onclick="agendarPara('${esc(pr)}')">Agendar visita</button><button class="btn mini" onclick="divulgar('${esc(pr)}')">Divulgar</button></div></div></article>`).join('')}</div></div><div class="pontos" id="carrPontos" aria-hidden="true">${prods.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div></div>
+      <div class="cartao"><h3>Meus números</h3><div class="nums" style="margin-top:8px"><div class="kpi"><div class="rot">Vendas</div><div class="val">${p.vendas.length}</div><div class="sub">${p.vendas.length ? fmtRk(vgvTotal(p)) : 'ainda nenhuma'}</div></div><div class="kpi"><div class="rot">Meses c/ venda</div><div class="val">${meses12(p)}</div><div class="sub">dos últimos 12</div></div><div class="kpi"><div class="rot">Última venda</div><div class="val" style="font-size:15px">${uv ? fmtData(uv) : '—'}</div><div class="sub">${uv ? relativo(uv) : ''}</div></div></div>${p.vendas.length ? `<ul class="hist" style="margin-top:10px">${[...p.vendas].reverse().slice(0, 3).map(v => `<li><span class="q">${fmtData(v.data)}</span><span><b>${esc(v.produto)}</b> · ${v.unidades} un. · ${fmtRk(v.vgv)}</span></li>`).join('')}</ul>` : ''}</div>
+      <div class="cartao"><h3>Próximas visitas</h3>${prox.length ? `<ul class="hist" style="margin-top:8px">${prox.map(a => `<li><span class="q">${fmtData(a.data)} · ${esc(a.hora)}</span><span><b>${esc(a.produto)}</b> · ${esc(a.cliente)}</span></li>`).join('')}</ul>` : '<div class="sub" style="margin-top:6px">Nenhuma visita agendada. Leve seu cliente ao stand.</div>'}<button class="btn mini" style="margin-top:8px" onclick="abaApp('agendar')">Agendar visita</button></div>
+      <div class="cartao"><h3>Avisos</h3>${AVISOS.length ? "" : `<div class="sub" style="margin-top:6px">Nenhum aviso por enquanto.</div>`}${AVISOS.slice(0, 2).map(a => `<div class="aviso-c ${MUT.lidos.includes(a.id) ? '' : 'novo'}" style="margin-top:8px"><b>${esc(a.t)}</b><div class="q">${relativo(a.q)}</div></div>`).join('')}<button class="btn mini" style="margin-top:8px" onclick="abaApp('avisos')">Ver todos</button></div></div></div>`; carrIdx = 0; carrPos(); carrEventos(); carrIniciar(); }
+  if (k === 'materiais') c.innerHTML = `<div class="cab"><div><h1 style="font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1.05">Materiais de venda</h1><p>Atualizados pelo time de parcerias. Toque para abrir ou baixar.</p></div></div><form class="mat-busca" onsubmit="filtroMat=$('#matBusca').value;abaApp('materiais');return false"><label for="matBusca" class="sr-only">Empreendimento ou bairro</label><input id="matBusca" type="search" placeholder="Nome ou bairro" value="${esc(filtroMat)}" autocomplete="off"><button class="btn">Buscar</button>${filtroMat ? `<button type="button" class="btn" onclick="filtroMat='';abaApp('materiais')">Limpar</button>` : ''}</form>${matLista().length ? '' : `<div class="vazio">Nenhum empreendimento encontrado para “${esc(filtroMat)}”.</div>`}<div class="mat">${matLista().map(pr => { const i = PRODUTOS.indexOf(pr); const dias = diasMat(i); return `<div class="cartao" style="padding:0;overflow:hidden">${capaProduto(pr)}<div style="padding:0 14px 14px"><div class="sub">Atualizado ${relativo(diasAtras(dias))}${dias <= 7 ? ' · <b style="color:var(--acento)">novo</b>' : ''}</div><div class="links">${['Tabela de preços', 'Espelho de vendas', 'Book', 'Imagens'].map(m => `<button class="btn mini" onclick="registrarAcesso(POR_ID.get(${p.id}),'${m === 'Tabela de preços' ? 'Baixou tabela de preços' : 'Abriu ' + m.toLowerCase()}');toast('${m} · ${esc(pr)} (no produto, abre o arquivo)')">${m}</button>`).join('')}<button class="btn mini bronze" onclick="divulgar('${esc(pr)}')">Divulgar</button></div></div></div>`; }).join('')}</div>
+    <div class="cartao" style="margin-top:4px"><h3>Treinamentos e eventos</h3><div class="sub">Imersões nos produtos e agenda dos stands</div><div class="sub" style="margin-top:8px">Nenhum treinamento agendado.</div></div>`;
+  if (k === 'agendar') { const ag = MUT.agend.filter(a => a.pid === p.id); const pre = produtoPre; produtoPre = null; c.innerHTML = `<div class="cab"><div><h1 style="font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1.05">Agendar visita</h1><p>O stand recebe o aviso e confirma pelo WhatsApp.</p></div></div><div class="c-grid"><div class="cartao"><div class="form"><div class="campo larga"><label for="agProd">Empreendimento</label><select id="agProd">${PRODUTOS.map(x => `<option${x === pre ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div><div class="campo"><label for="agData">Dia</label><input id="agData" type="date" min="${HOJE.toISOString().slice(0, 10)}"></div><div class="campo"><label for="agHora">Horário</label><select id="agHora">${['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'].map(h => `<option>${h}</option>`).join('')}</select></div><div class="campo larga"><label for="agCliente">Nome do cliente</label><input id="agCliente" type="text"></div><div class="campo larga"><label for="agObs">Observação</label><input id="agObs" type="text" placeholder="Ex.: interesse em 2 dormitórios"></div></div><div class="erro" id="agErro"></div><button class="btn primario larga" style="margin-top:8px" onclick="agendar()">Agendar</button></div>
+    <div class="cartao"><h3>Minhas visitas</h3>${ag.length ? `<ul class="hist" style="margin-top:8px">${ag.map(a => `<li><span class="q">${fmtData(a.data)} ${a.hora}</span><span><b>${esc(a.produto)}</b> · ${esc(a.cliente)} <span class="chip ${a.status === 'Confirmada' ? 'ativo' : 'pendente'}">${a.status}</span></span></li>`).join('')}</ul>` : '<div class="sub" style="margin-top:6px">Nenhuma visita agendada.</div>'}</div></div>`; }
+  if (k === 'negocios') { const ag = MUT.agend.filter(a => a.pid === p.id).sort((a, b) => b.data - a.data); c.innerHTML = `<div class="cab"><div><h1 style="font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1.05">Meus negócios</h1><p>Do agendamento à comissão, cada etapa num lugar só.</p></div></div><div class="c-grid"><div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="cartao"><h3>Visitas agendadas</h3>${ag.length ? `<ul class="hist" style="margin-top:8px">${ag.map(a => `<li><span class="q">${fmtData(a.data)} ${esc(a.hora)}</span><span><b>${esc(a.produto)}</b> · ${esc(a.cliente)} <span class="chip ${a.status === 'Confirmada' ? 'ativo' : 'pendente'}">${esc(a.status)}</span></span></li>`).join('')}</ul>` : '<div class="sub" style="margin-top:6px">Nenhuma visita ainda. O primeiro passo de um negócio é levar o cliente ao stand.</div>'}<button class="btn bronze mini" style="margin-top:10px" onclick="abaApp('agendar')">Agendar visita</button></div>
+      <div class="cartao"><h3>Vendas concluídas</h3>${p.vendas.length ? `<ul class="hist" style="margin-top:8px">${[...p.vendas].reverse().map(v => `<li><span class="q">${fmtData(v.data)}</span><span><b>${esc(v.produto)}</b> · ${v.unidades} un. · ${fmtRk(v.vgv)}</span></li>`).join('')}</ul>` : '<div class="sub" style="margin-top:6px">Nenhuma venda registrada ainda.</div>'}</div></div>
+      <div class="cartao"><h3>Como um negócio anda</h3><ol class="jornada">${JORNADA.map(j => `<li><div><b>${j[0]}</b><span>${j[1]}</span></div></li>`).join('')}</ol><div class="sub" style="margin-top:4px">No beta, o app registra a visita; as outras etapas o seu gerente atualiza (próxima versão).</div></div></div>`; registrarAcesso(p, 'Abriu meus negócios'); }
+  if (k === 'avisos') { c.innerHTML = `<div class="cab"><div><h1 style="font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1.05">Avisos</h1><p>Comunicados do time de parcerias.</p></div></div>${AVISOS.length ? "" : `<div class="vazio">Nenhum aviso por enquanto. Quando o time de parcerias publicar, aparece aqui.</div>`}${AVISOS.map(a => `<div class="aviso-c ${MUT.lidos.includes(a.id) ? '' : 'novo'}"><b>${esc(a.t)}</b><div>${esc(a.x)}</div><div class="q">${fmtData(a.q)} · ${relativo(a.q)}</div></div>`).join('')}`; AVISOS.forEach(a => { if (!MUT.lidos.includes(a.id)) MUT.lidos.push(a.id); }); registrarAcesso(p, 'Leu avisos'); desenharNav(); }
+  if (k === 'dados') { const campo = (r, v) => `<div class="campo"><div class="rot">${r}</div><div class="v">${v || '—'}</div></div>`; c.innerHTML = `<div class="cab"><div><h1 style="font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1.05">Meus dados</h1><p>CPF não é editável pelo parceiro. O gerente vê o que você altera.</p></div></div><div class="c-grid c-uma"><div class="cartao"><div class="grade">${campo('Nome', esc(p.nome))}${campo('Tipo', esc(p.tipo))}${campo('WhatsApp', fmtTel(p.tel))}${campo('E-mail', esc(p.email))}${campo('CPF', esc(p.cpf) || '***.***.***-**')}${campo('CRECI', esc(p.creci))}${campo('Imobiliária', esc(p.imob) || 'autônomo')}${campo('Estado / cidade', `${esc(p.uf)} · ${esc(p.cidade)}`)}${campo('Cadastro', fmtData(p.criado))}${campo('Status', esc(p.status))}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="editarMeusDados()">Editar</button><button class="btn" onclick="toast('Pedido registrado: o administrador anonimiza o cadastro (LGPD).')">Pedir exclusão dos dados</button><button class="btn perigo" onclick="sair()">Sair</button></div></div></div>`; }
+  window.scrollTo(0, 0);
+}
+function agendar() { const p = parceiroLogado(); const d = $('#agData').value, cl = limpo($('#agCliente').value); if (!d || !cl) return $('#agErro').textContent = 'Informe o dia e o nome do cliente.'; MUT.agend.push({ pid: p.id, produto: $('#agProd').value, data: new Date(d + 'T12:00:00'), hora: $('#agHora').value, cliente: cl, obs: limpo($('#agObs').value), status: 'Aguardando confirmação' }); registrarAcesso(p, 'Agendou visita'); salvar(); toast('Visita agendada. O stand confirma pelo WhatsApp.'); abaApp('agendar'); }
+function editarMeusDados() { const p = parceiroLogado(); $('#mdZap').value = fmtTel(p.tel); $('#mdMail').value = p.email; $('#mdImob').value = p.imob; $('#mdUf').innerHTML = UFS.map(u => `<option>${u}</option>`).join(''); $('#mdUf').value = p.uf; $('#mdCidade').value = p.cidade; $('#mdErro').textContent = ''; abrirFolha('shMeus'); }
+function salvarMeusDados() {
+  const p = parceiroLogado(); const e = $('#mdErro'); const zd = soDig($('#mdZap').value); if (zd.length !== 11) return e.textContent = 'WhatsApp no formato (11) 9xxxx-xxxx.'; const email = limpo($('#mdMail').value).toLowerCase(); if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return e.textContent = 'E-mail inválido.';
+  const tel = '55' + zd; const outro = BASE.find(x => x.id !== p.id && (x.tel === tel || (email && x.email === email))); if (outro) return e.textContent = 'Este WhatsApp ou e-mail já está em outro cadastro. Fale com seu gerente.';
+  const imob = limpo($('#mdImob').value); if (imob && !IMOBS.find(i => i.nome === imob)) { const im = { id: 'I' + (IMOBS.length + 1), nome: imob, cnpj: '', uf: $('#mdUf').value, cidade: limpo($('#mdCidade').value), dono: null }; IMOBS.push({ ...im, visitas: [] }); MUT.imobs.push(im); atualizarImobLista(); }
+  const novo = { tel, email, imob, uf: $('#mdUf').value, cidade: limpo($('#mdCidade').value) }; Object.keys(novo).forEach(k => { if (p[k] !== novo[k]) (MUT.hist[p.id] ??= []).unshift({ q: new Date().toISOString(), quem: 'o próprio parceiro', campo: k, de: String(p[k]), para: String(novo[k]) }); }); mutar(p, novo); registrarAcesso(p, 'Editou dados'); fecharFolhas(); abaApp('dados'); toast('Dados atualizados.');
+}
+/* cadastro em etapas */
+let passo = 1;
+function abrirCadastro() { $('#gerFlut').hidden = true; passo = 1; $('#c-login').hidden = true; $('#c-cadastro').hidden = false; $('#pUf').value = 'SP'; $('#pCreciUf').value = 'SP'; pintarPasso(); pintarTopo(); desenharNav(); window.scrollTo(0, 0); }
+function pintarPasso() { $$('.passo').forEach(el => el.hidden = +el.dataset.passo !== passo); [...$('#passos').children].forEach((s, i) => s.classList.toggle('ok', i < passo)); $('#btVoltar').textContent = passo === 1 ? 'Cancelar' : 'Voltar'; $('#btAvancar').textContent = passo === 4 ? 'Concluir cadastro' : 'Continuar'; $('#cadTitulo').textContent = ['Como você atua?', 'Seus dados', 'Dados profissionais', 'Termos e confirmação'][passo - 1]; $('#cadPassoRot').textContent = `Passo ${passo} de 4`; const tipo = $('input[name=tipo]:checked').value; $('#campoImob').hidden = tipo === 'Corretor autônomo' || tipo === 'Estagiário'; }
+function passoIr(d) { if (d < 0 && passo === 1) { $('#c-cadastro').hidden = true; $('#c-login').hidden = false; pintarTopo(); return; } if (d > 0 && !validarPasso(passo)) return; passo += d; if (passo === 5) return concluirCadastro(); pintarPasso(); window.scrollTo(0, 0); }
+function validarPasso(n) {
+  if (n === 2) { const e = $('#erro2'); e.textContent = ''; if ($('#pNome').value.trim().split(' ').length < 2) return e.textContent = 'Informe nome e sobrenome.', false; if (soDig($('#pZap').value).length !== 11) return e.textContent = 'WhatsApp no formato (11) 9xxxx-xxxx.', false; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#pMail').value)) return e.textContent = 'E-mail inválido.', false; if (!cpfValido($('#pCpf').value)) return e.textContent = 'CPF inválido (dígito verificador).', false; const tel = '55' + soDig($('#pZap').value); if (BASE.some(p => p.tel === tel)) return e.innerHTML = 'Este WhatsApp já está cadastrado. <a href="#" onclick="toast(\'Enviamos um link para redefinir a senha.\');return false">Esqueci minha senha</a>', false; const s = $('#pSenha').value; if (s.length < 8 || !/[a-zA-Z]/.test(s) || !/\d/.test(s)) return e.textContent = 'Senha com no mínimo 8 caracteres, letras e números.', false; if (s !== $('#pSenha2').value) return e.textContent = 'As senhas não conferem.', false; }
+  if (n === 3) { const e = $('#erro3'); e.textContent = ''; const tipo = $('input[name=tipo]:checked').value; if (tipo !== 'Estagiário' && !$('#pCreci').value.trim()) return e.textContent = 'Informe o CRECI (estagiário pode deixar em branco).', false; if (!limpo($('#pCidade').value)) return e.textContent = 'Informe a cidade.', false; if (!$('#campoImob').hidden && !limpo($('#pImob').value)) return e.textContent = 'Informe a imobiliária.', false; }
+  if (n === 4) { const e = $('#erro4'); e.textContent = ''; if (!$('#pAceite').checked) return e.textContent = 'É preciso aceitar os termos para continuar.', false; }
+  return true;
+}
+function gerenteRodizio() { // sem regiões: o parceiro novo vai para o gerente que menos recebeu cadastros no mês (rodízio)
+  const mes = BASE.filter(p => p.criado.getFullYear() === HOJE.getFullYear() && p.criado.getMonth() === HOJE.getMonth() && p.origem === 'Portal'); return [...GERENTES].sort((a, b) => mes.filter(p => p.gerente === a.nome).length - mes.filter(p => p.gerente === b.nome).length)[0].nome; }
+function concluirCadastro() {
+  const tipo = $('input[name=tipo]:checked').value; const imob = $('#campoImob').hidden ? '' : limpo($('#pImob').value); const uf = $('#pUf').value;
+  if (imob && !IMOBS.find(i => i.nome === imob)) { const im = { id: 'I' + (IMOBS.length + 1), nome: imob, cnpj: '', uf, cidade: limpo($('#pCidade').value), dono: tipo === 'Dono de imobiliária' ? limpo($('#pNome').value) : null }; IMOBS.push({ ...im, visitas: [] }); MUT.imobs.push(im); atualizarImobLista(); }
+  const p = { id: BASE.length + 1, nome: limpo($('#pNome').value), tipo, tel: '55' + soDig($('#pZap').value), email: limpo($('#pMail').value).toLowerCase(), gerente: gerenteRodizio(), uf, cidade: limpo($('#pCidade').value), imob, status: 'Pendente de aprovação', etapa: 'Novo', origem: 'Portal', tag: '[Incorporadora]', verificado: true, criado: new Date(), atualizado: new Date(), cpf: $('#pCpf').value.replace(/^\d{3}/, '***').replace(/\d{2}$/, '**'), creci: $('#pCreci').value ? `${$('#pCreci').value}-F ${$('#pCreciUf').value}` : '', acesso: null, vendas: [], motivo: '', aceite: new Date().toISOString() + ' · v1.0' };
+  p.busca = semAcento(`${p.id} ${p.nome} ${p.tel} ${p.email} ${p.creci}`); BASE.unshift(p); POR_ID.set(p.id, p); MUT.novos.push(p); (MUT.hist[p.id] ??= []).unshift({ q: new Date().toISOString(), quem: 'o próprio parceiro', campo: 'cadastro', de: '', para: `pelo app [Incorporadora] Parcerias · aceite v1.0 · gerente por rodízio: ${p.gerente}` }); salvar();
+  $('#cad').reset(); $('#c-cadastro').hidden = true; entrarComo(p); toast(`Cadastro concluído. ${p.gerente} recebeu o aviso e vai aprovar.`);
+}
+
+/* =============== início =============== */
+aplicarVista(); montarListas(); desenharImobs(); aplicarPerfil(); irPara(MUT.sessao && !['#parceiro', '#conecta'].includes(location.hash) ? 'painel' : 'parceiro');
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "[Incorporadora] Parcerias",
+  "short_name": "Parcerias",
+  "description": "Tudo para vender [Incorporadora]: tabelas, materiais e o seu gerente de parcerias.",
+  "lang": "pt-BR",
+  "start_url": "app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
