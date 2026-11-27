@@ -714,7 +714,7 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 const rnd = mulberry32(20261022); const ri = n => Math.floor(rnd() * n); const pick = a => a[ri(a.length)];
 function pesado(pares) { const tot = pares.reduce((s, p) => s + p[1], 0); let x = rnd() * tot; for (const [v, p] of pares) { x -= p; if (x < 0) return v; } return pares[pares.length - 1][0]; }
 const UFS = ['SP','RJ','MG','PR','SC','RS','ES','BA','GO','DF','MT','MS','PE','CE'];
-const GERENTES = [{ nome: '[Gerente 1]', zap: '' }]; // espaço reservado (ADR-005): o administrador cadastra os gerentes reais
+const GERENTES = ['Ana Prado', 'Bruno Taveira', 'Carla Menezes', 'Diego Antunes', 'Elisa Moura'].map(nome => ({ nome, zap: '' })); // fictícios (ADR-007): nomes inventados, sem WhatsApp
 const P_ETAPA = [['Novo',0],['Qualificação',0],['Imersão',0],['Relacionamento',0],['Oportunidades',0],['Sem interação',0]]; // só as etapas do funil; sem contagens
 const P_ORIG = [['Importado de planilha',0],['Órulo',0],['Cadastro manual',0],['Portal',0],['Ativação IA',0],['Número da roleta',0],['Não informada',0]]; // só as origens possíveis; sem contagens
 const PRODUTOS = Array.from({ length: 11 }, (_, i) => '[Empreendimento ' + (i + 1) + ']'); // espaços reservados (26/11/2026): o 1º é o lançamento em destaque, do 2º ao 5º em obras, o resto breve lançamento
@@ -725,6 +725,26 @@ const TIPOS = ['Corretor autônomo','Corretor de imobiliária','Dono de imobili�
 // Base zerada (27/11/2026, ADR-005): nenhum parceiro, imobiliária, visita, acesso ou duplicado de exemplo.
 // O parceiro de teste (em branco) só é criado quando alguém entra com "parceiro@teste.com.br"; até lá o painel mostra 0.
 const IMOBS = []; const BASE = []; const POR_ID = new Map(); const LOG = []; const DUPS = [];
+// Amostra fictícia (27/11/2026, ADR-007): pessoas e imobiliárias inventadas para preencher as telas. Telefones começam com 0 depois do DDD
+// (não existem no Brasil) e e-mails usam o domínio reservado .test, para nenhum contato chegar a alguém de verdade.
+IMOBS.push({ id: 'I1', nome: 'Horizonte Imóveis', cnpj: '', uf: 'SP', cidade: 'São Paulo', visitas: [{ data: diasAtras(12), gerente: 'Ana Prado', obs: 'Apresentação dos lançamentos' }], dono: 'Fernanda Lopes' },
+  { id: 'I2', nome: 'Vila Nova Negócios Imobiliários', cnpj: '', uf: 'SP', cidade: 'Santo André', visitas: [], dono: null });
+[
+  { nome: 'Fernanda Lopes', tipo: 'Dono de imobiliária', imob: 'Horizonte Imóveis', gerente: 'Ana Prado', cidade: 'São Paulo', status: 'Ativo', etapa: 'Oportunidades', origem: 'Cadastro manual', criado: 220, acesso: [2, 38, 'celular'], vendas: [[40, 0, 780000], [130, 2, 1150000], [300, 0, 640000]] },
+  { nome: 'Rafael Monteiro', tipo: 'Corretor autônomo', imob: '', gerente: 'Bruno Taveira', cidade: 'São Paulo', status: 'Ativo', etapa: 'Relacionamento', origem: 'Portal', criado: 150, acesso: [18, 11, 'computador'], vendas: [[95, 4, 520000]] },
+  { nome: 'Juliana Castro', tipo: 'Corretor de imobiliária', imob: 'Vila Nova Negócios Imobiliários', gerente: 'Carla Menezes', cidade: 'Santo André', status: 'Ativo', etapa: 'Qualificação', origem: 'Importado de planilha', criado: 400, acesso: [64, 6, 'celular'], vendas: [] },
+  { nome: 'Marcos Vieira', tipo: 'Corretor autônomo', imob: '', gerente: 'Diego Antunes', cidade: 'Campinas', status: 'Ativo', etapa: 'Novo', origem: 'Importado de planilha', criado: 90, acesso: null, vendas: [] },
+  { nome: 'Patrícia Gomes', tipo: 'Corretor autônomo', imob: '', gerente: 'Elisa Moura', cidade: 'São Paulo', status: 'Pendente de aprovação', etapa: 'Novo', origem: 'Portal', criado: 1, acesso: [0, 1, 'celular'], vendas: [] }
+].forEach((f, i) => {
+  const id = i + 1, primeiro = semAcento(f.nome.split(' ')[0]), ultimo = semAcento(f.nome.split(' ').slice(-1)[0]);
+  const p = { id, nome: f.nome, tipo: f.tipo, tel: '55110000000' + String(id).padStart(2, '0'), email: `${primeiro}.${ultimo}@exemplo.test`, gerente: f.gerente, uf: 'SP', cidade: f.cidade, imob: f.imob, status: f.status,
+    etapa: f.etapa, origem: f.origem, tag: '', verificado: f.status === 'Ativo', criado: diasAtras(f.criado), atualizado: diasAtras(Math.max(0, Math.floor(f.criado / 3))), cpf: '', creci: '', motivo: '',
+    acesso: f.acesso ? { ultimo: diasAtras(f.acesso[0]), total: f.acesso[1], dispositivo: f.acesso[2], desde: diasAtras(Math.max(f.acesso[0], f.criado - 1)) } : null,
+    vendas: f.vendas.map(v => ({ data: diasAtras(v[0]), produto: PRODUTOS[v[1]], unidades: 1, vgv: v[2] })).sort((a, b) => a.data - b.data) };
+  p.busca = semAcento(`${p.id} ${p.nome} ${p.tel} ${p.email}`); BASE.push(p); POR_ID.set(p.id, p);
+  if (p.acesso && p.acesso.ultimo >= diasAtras(30)) ['Entrou', 'Abriu materiais', 'Baixou tabela de preços'].slice(0, 1 + (id % 3)).forEach((acao, k) => { const q = diasAtras(f.acesso[0] + k * 2); q.setHours(9 + k * 3, 15 * k); LOG.push({ quando: q, id, acao, disp: p.acesso.dispositivo }); });
+});
+LOG.sort((a, b) => b.quando - a.quando);
 const ID_TESTE = 900001; // fora da faixa dos cadastros (que contam a partir de 1)
 function criarParceiroTeste() { if (POR_ID.has(ID_TESTE)) return POR_ID.get(ID_TESTE); const p = { id: ID_TESTE, nome: 'Parceiro de teste', tipo: 'Corretor autônomo', tel: '', email: 'parceiro@teste.com.br', gerente: GERENTES[0].nome, uf: 'SP', cidade: '', imob: '', status: 'Ativo', etapa: 'Novo', origem: 'Cadastro manual', tag: '', verificado: false, criado: new Date(HOJE), atualizado: new Date(HOJE), cpf: '', creci: '', acesso: null, vendas: [], motivo: '' }; p.busca = semAcento(`${p.id} ${p.nome} ${p.email}`); BASE.push(p); POR_ID.set(p.id, p); return p; }
 
@@ -1150,7 +1170,7 @@ const CONTAS_BASE = [
   { email: 'admin', nome: 'Administrador', perfil: 'admin', hash: '32c48f80037f37e663c9d60db7abaa8d44b3c2e30ea8149d870861a78a2b518d' }, // login único do teste online (27/11/2026): senha definida pelo administrador; aqui só o hash
   { email: 'administrador@teste.com.br', nome: 'Administrador (teste)', perfil: 'admin', hash: '' },
   { email: 'diretorparcerias@teste.com.br', nome: 'Diretor de parcerias (teste)', perfil: 'dir', hash: '' },
-  { email: 'gerenteparcerias@teste.com.br', nome: 'Gerente de parcerias (teste)', perfil: 'ger:[Gerente 1]', hash: '' },
+  { email: 'gerenteparcerias@teste.com.br', nome: 'Gerente de parcerias (teste)', perfil: 'ger:Ana Prado', hash: '' },
   { email: 'parceiro@teste.com.br', nome: 'Parceiro (teste)', perfil: 'parceiro', hash: '' }
 ];
 const rotuloPerfil = pf => pf === 'parceiro' ? 'Parceiro' : (PERFIS.find(x => x[0] === pf) || ['', pf])[1];
